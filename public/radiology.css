@@ -1,0 +1,169 @@
+/*
+ * radiology.css — 방사선과 전용
+ * 공통 요소는 ui.css, 부서 공통은 dept.css 를 사용합니다.
+ */
+
+/* ---------- 탭 페이지 ---------- */
+.tab-page {
+    display: none;
+}
+
+.tab-page.active {
+    display: block;
+}
+
+/* ---------- 마감일지 ---------- */
+.radiology-closing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
+    align-items: start;
+    max-width: 960px;
+}
+
+.radiology-closing-grid .ui-section {
+    margin: 0;
+}
+
+.radiology-table {
+    table-layout: fixed;
+}
+
+.radiology-table th:last-child,
+.radiology-table td:last-child {
+    width: 40%;
+}
+
+.radiology-table .report-input {
+    text-align: right;
+}
+
+.radiology-table tr.total td {
+    background: var(--surface-3);
+    font-weight: var(--fw-semibold);
+}
+
+.radiology-table tr.total .total-input {
+    color: var(--text);
+}
+
+/* ---------- X-ray 스케줄 ---------- */
+.xray-wrap {
+    max-width: 960px;
+}
+
+.xray-month-box .ui-date-nav {
+    gap: var(--sp-2);
+}
+
+#xrayTitle {
+    min-width: 120px;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    color: var(--text);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.xray-calendar {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: var(--surface);
+    text-align: center;
+}
+
+.xray-calendar th,
+.xray-calendar td {
+    position: relative;
+    height: 34px;
+    padding: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.xray-calendar th:last-child,
+.xray-calendar td:last-child {
+    border-right: 0;
+}
+
+.xray-calendar tr:last-child td,
+.xray-calendar tr:last-child th {
+    border-bottom: 0;
+}
+
+.xray-calendar thead th {
+    height: 36px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.xray-calendar th:first-child,
+.xray-calendar td:first-child {
+    width: 88px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+/* 날짜 행 (3행마다 한 주 시작) */
+.xray-calendar tbody tr:nth-child(3n + 1) td {
+    background: var(--surface-3);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.xray-calendar tbody tr:nth-child(3n + 1) td,
+.xray-calendar tbody tr:nth-child(3n + 1) th {
+    border-top: 1px solid var(--border-strong);
+}
+
+.xray-calendar tbody tr:first-child td,
+.xray-calendar tbody tr:first-child th {
+    border-top: 0;
+}
+
+.xray-calendar .sat,
+.xray-calendar thead .sat {
+    color: var(--saturday);
+}
+
+.off-label {
+    color: var(--danger) !important;
+    background: var(--danger-soft) !important;
+}
+
+.app-main .xray-input {
+    width: 100%;
+    height: 34px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: var(--fs-base);
+    text-align: center;
+}
+
+.app-main .xray-input:hover {
+    background: var(--surface-hover);
+}
+
+.app-main .xray-input:focus {
+    background: var(--surface-selected);
+    box-shadow: inset 0 0 0 2px var(--border-focus);
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 860px) {
+    .radiology-closing-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

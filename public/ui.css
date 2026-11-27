@@ -1,0 +1,1444 @@
+/*
+ * ui.css — 공통 디자인 시스템
+ * ------------------------------------------------------------
+ * 1. 디자인 토큰 (CSS Variables)
+ * 2. 기본 요소 (글꼴, 폼, 테이블 기본값)
+ * 3. 앱 레이아웃 (사이드바 / 상단 헤더 / 본문)  ← app-shell.js 가 마크업 생성
+ * 4. 공통 컴포넌트 (페이지 제목, 탭, 툴바, 날짜 이동, 카드, 버튼, 입력창,
+ *    테이블, 통계 카드, 배지, 모달, 알림, 빈 화면, 로딩)
+ * 5. 반응형
+ *
+ * 모든 페이지에서 가장 먼저 불러옵니다. 부서별 CSS 에는 그 부서에만 필요한
+ * 배치·크기만 두고, 색상·글꼴·모서리·그림자는 여기 토큰을 사용합니다.
+ */
+
+/* =========================================================
+   1. 디자인 토큰
+========================================================= */
+:root {
+    /* 글꼴 */
+    --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Consolas, monospace;
+
+    /* 글자 크기 */
+    --fs-2xs: 11px;
+    --fs-xs: 12px;
+    --fs-sm: 13px;
+    --fs-base: 14px;
+    --fs-md: 15px;
+    --fs-lg: 17px;
+    --fs-xl: 20px;
+    --fs-2xl: 24px;
+
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semibold: 600;
+    --fw-bold: 700;
+
+    --lh-tight: 1.3;
+    --lh-base: 1.5;
+
+    /* 색상: 바탕 */
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-2: #f8f9fb;
+    --surface-3: #f1f3f6;
+    --surface-hover: #f5f7fa;
+    --surface-selected: #eef3fa;
+
+    /* 색상: 선 */
+    --border: #e3e6eb;
+    --border-strong: #cfd4dc;
+    --border-focus: #3b5f94;
+
+    /* 색상: 글자 */
+    --text: #111827;
+    --text-2: #374151;
+    --text-muted: #6b7280;
+    --text-faint: #9ca3af;
+    --text-inverse: #ffffff;
+
+    /* 색상: 포인트 (네이비) */
+    --primary: #1d3b66;
+    --primary-hover: #162f52;
+    --primary-active: #10243f;
+    --primary-soft: #edf2f9;
+    --primary-soft-2: #dde7f4;
+    --primary-text: #1d3b66;
+    --ring: 0 0 0 3px rgba(59, 95, 148, 0.18);
+
+    /* 색상: 상태 */
+    --success: #0f7a4f;
+    --success-soft: #ecf8f2;
+    --warning: #a35a00;
+    --warning-soft: #fff6e6;
+    --danger: #b42318;
+    --danger-hover: #8f1c13;
+    --danger-soft: #fdf1f0;
+    --info: #1e5bb8;
+    --info-soft: #eef4fd;
+
+    /* 요일 색 */
+    --sunday: #c0362c;
+    --saturday: #1e5bb8;
+
+    /* 병원 표시색 (body.hospital-* 에서 바뀜) */
+    --hospital: #1d3b66;
+    --hospital-soft: #edf2f9;
+
+    /* 모서리 */
+    --radius-xs: 3px;
+    --radius-sm: 4px;
+    --radius: 6px;
+    --radius-lg: 8px;
+    --radius-pill: 999px;
+
+    /* 그림자 (최소한으로) */
+    --shadow-xs: 0 1px 2px rgba(16, 24, 40, 0.04);
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.03);
+    --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.08);
+    --shadow-lg: 0 16px 40px rgba(16, 24, 40, 0.16);
+
+    /* 간격 */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-8: 32px;
+    --sp-10: 40px;
+
+    /* 컨트롤 높이 */
+    --control-h-sm: 30px;
+    --control-h: 36px;
+    --control-h-lg: 40px;
+
+    /* 테이블 */
+    --cell-px: 10px;
+    --cell-py: 8px;
+    --row-h: 38px;
+
+    /* 레이아웃 */
+    --sidebar-w: 232px;
+    --header-h: 56px;
+    --content-max: 1280px;
+    --gutter: 24px;
+
+    --transition: 120ms ease;
+
+    color-scheme: light;
+}
+
+body.hospital-gayang {
+    --hospital: #1d3b66;
+    --hospital-soft: #edf2f9;
+}
+
+body.hospital-banghak {
+    --hospital: #0f5f63;
+    --hospital-soft: #e9f5f4;
+}
+
+/* =========================================================
+   2. 기본 요소
+========================================================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-base);
+    line-height: var(--lh-base);
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+    color: var(--text);
+    letter-spacing: -0.01em;
+    line-height: var(--lh-tight);
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+input,
+select,
+textarea,
+table {
+    font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 1px;
+}
+
+a {
+    color: var(--primary-text);
+}
+
+::selection {
+    background: var(--primary-soft-2);
+}
+
+.ui-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vertical-align: middle;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* =========================================================
+   3. 앱 레이아웃
+========================================================= */
+
+/*
+ * 예전 페이지 CSS 가 body 에 배경 이미지 / 최소 너비 / flex 를 지정하고 있어
+ * 레이아웃에 꼭 필요한 값만 우선 적용합니다.
+ */
+html body.app {
+    display: block !important;
+    min-width: 0 !important;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: var(--header-h) 0 0 var(--sidebar-w) !important;
+    background: var(--bg) !important;
+    overflow-x: hidden;
+}
+
+html:has(body.app) {
+    min-width: 0 !important;
+    background: var(--bg) !important;
+}
+
+/* 예전 사이드바 마크업이 남아 있어도 표시하지 않음 */
+body.app > .sidebar {
+    display: none !important;
+}
+
+/* ---------- 사이드바 ---------- */
+.app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 900;
+    width: var(--sidebar-w);
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+.app-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    height: var(--header-h);
+    padding: 0 var(--sp-4);
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text);
+}
+
+.app-brand.logo img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+}
+
+.app-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.app-brand-name {
+    font-size: var(--fs-base);
+    font-weight: var(--fw-bold);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-brand-sub {
+    font-size: var(--fs-2xs);
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+}
+
+.app-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: var(--sp-3) var(--sp-2) var(--sp-4);
+}
+
+.app-nav-group + .app-nav-group {
+    margin-top: var(--sp-4);
+}
+
+.app-nav-label {
+    padding: 0 var(--sp-3) var(--sp-1);
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-semibold);
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+}
+
+.app-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 34px;
+    padding: 0 var(--sp-3);
+    border-radius: var(--radius);
+    color: var(--text-2);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition);
+}
+
+.app-nav-item .ui-icon {
+    color: var(--text-muted);
+}
+
+.app-nav-item:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.app-nav-item.active {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    font-weight: var(--fw-semibold);
+}
+
+.app-nav-item.active .ui-icon {
+    color: var(--primary-text);
+}
+
+.app-nav-item.sub {
+    height: 30px;
+    padding-left: 22px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.app-nav-tree {
+    width: 16px;
+    height: 100%;
+    margin-right: -2px;
+    border-left: 1px solid var(--border-strong);
+    flex-shrink: 0;
+}
+
+.app-nav-item.sub.active {
+    background: transparent;
+    color: var(--primary-text);
+}
+
+.app-nav-item.sub.active .app-nav-tree {
+    border-left: 2px solid var(--primary);
+}
+
+.app-nav-item .app-nav-badge {
+    margin-left: auto;
+    font-size: var(--fs-2xs);
+    color: var(--text-faint);
+}
+
+.app-sidebar-foot {
+    padding: var(--sp-3) var(--sp-4);
+    border-top: 1px solid var(--border);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.app-clock {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.app-clock-time {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    color: var(--text);
+}
+
+/* ---------- 상단 헤더 ---------- */
+.app-header {
+    position: fixed;
+    top: 0;
+    left: var(--sidebar-w);
+    right: 0;
+    z-index: 800;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding: 0 var(--gutter);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: inset 0 2px 0 var(--hospital);
+}
+
+.app-menu-btn {
+    display: none;
+}
+
+.app-crumbs {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-width: 0;
+    font-size: var(--fs-base);
+}
+
+.app-crumb-hospital {
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.app-crumb-sep {
+    color: var(--text-faint);
+}
+
+.app-crumb-page {
+    font-weight: var(--fw-semibold);
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-left: auto;
+}
+
+/* 병원 전환 */
+.hospital-switch {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-3);
+}
+
+.hospital-switch button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+    transition: background var(--transition), color var(--transition);
+}
+
+.hospital-switch button:hover {
+    color: var(--text);
+}
+
+.hospital-switch button[aria-pressed="true"] {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: var(--fw-semibold);
+    box-shadow: var(--shadow-xs), 0 0 0 1px var(--border);
+}
+
+.hospital-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+}
+
+.hospital-dot.gayang { background: #1d3b66; }
+.hospital-dot.banghak { background: #0f5f63; }
+
+.hospital-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--hospital-soft);
+    color: var(--hospital);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    white-space: nowrap;
+}
+
+.hospital-badge .hospital-hint {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--warning);
+}
+
+.hospital-badge .hospital-hint:hover {
+    background: var(--warning-soft);
+}
+
+.app-user {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding-left: var(--sp-3);
+    border-left: 1px solid var(--border);
+    min-width: 0;
+}
+
+.app-avatar {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary-soft);
+    color: var(--primary-text);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-bold);
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.app-user-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    min-width: 0;
+}
+
+.app-user-email {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--text);
+    white-space: nowrap;
+}
+
+.app-user-role {
+    font-size: var(--fs-2xs);
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+.app-icon-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition);
+}
+
+.app-icon-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.app-icon-btn.danger:hover {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.app-scrim {
+    display: none;
+}
+
+.app-header .app-menu-btn {
+    display: none;
+}
+
+/* ---------- 본문 ---------- */
+.app-main {
+    width: 100% !important;
+    max-width: calc(var(--content-max) + var(--gutter) * 2) !important;
+    min-height: calc(100vh - var(--header-h));
+    margin: 0 auto !important;
+    padding: var(--sp-6) var(--gutter) var(--sp-10) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    float: none !important;
+    flex: none !important;
+    overflow-x: auto;
+}
+
+/* 넓은 표가 화면을 넘을 때는 해당 영역 안에서만 가로 스크롤 */
+.app-main .ui-scroll-x,
+.app-main .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* =========================================================
+   4. 공통 컴포넌트
+========================================================= */
+
+/* ---------- 페이지 제목 ---------- */
+.page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-5);
+    flex-wrap: wrap;
+}
+
+.page-head-text {
+    min-width: 0;
+}
+
+.page-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--hospital);
+}
+
+.page-title {
+    margin: 0;
+    font-size: var(--fs-2xl);
+    font-weight: var(--fw-bold);
+    color: var(--text);
+}
+
+.page-desc {
+    margin: 4px 0 0;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.page-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+}
+
+/* ---------- 탭 ---------- */
+.ui-tabs {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--sp-1);
+    margin: 0 0 var(--sp-4);
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.ui-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.ui-tab {
+    position: relative;
+    flex: 0 0 auto;
+    height: 40px;
+    padding: 0 var(--sp-4);
+    margin-bottom: -1px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.ui-tab:hover {
+    color: var(--text);
+}
+
+.ui-tab.active {
+    color: var(--primary-text);
+    border-bottom-color: var(--primary);
+    font-weight: var(--fw-semibold);
+}
+
+/* 하위 탭 (세그먼트) */
+.ui-subtabs {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    margin: 0 0 var(--sp-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-3);
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.ui-subtab {
+    flex: 0 0 auto;
+    height: 30px;
+    padding: 0 var(--sp-4);
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+}
+
+.ui-subtab:hover {
+    color: var(--text);
+}
+
+.ui-subtab.active {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: var(--fw-semibold);
+    box-shadow: var(--shadow-xs), 0 0 0 1px var(--border);
+}
+
+/* ---------- 툴바 (날짜 / 검색 / 필터) ---------- */
+.ui-toolbar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    margin: 0 0 var(--sp-4);
+    padding: var(--sp-2) var(--sp-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.ui-toolbar-label {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    color: var(--text-2);
+    white-space: nowrap;
+}
+
+.ui-toolbar-spacer {
+    flex: 1;
+}
+
+/* 날짜 이동: [‹] [연][월][일] [›] */
+.ui-date-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+}
+
+.ui-date-nav .ui-date-fields {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-1);
+}
+
+.ui-date-nav select {
+    width: auto;
+    min-width: 76px;
+    height: var(--control-h);
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    text-align: left;
+}
+
+.ui-step-btn {
+    width: var(--control-h);
+    height: var(--control-h);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: var(--fs-base);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.ui-step-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--text-faint);
+    color: var(--text);
+}
+
+/* ---------- 카드 / 패널 ---------- */
+.ui-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+}
+
+.ui-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.ui-card-title {
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    color: var(--text);
+}
+
+.ui-card-body {
+    padding: var(--sp-4);
+}
+
+.ui-section {
+    margin: 0 0 var(--sp-6);
+}
+
+.ui-section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: 0 0 var(--sp-3);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    color: var(--text);
+}
+
+/* 예전 금색 점 표시 → 짧은 세로 막대 */
+.big-dot {
+    display: inline-block !important;
+    width: 3px !important;
+    height: 14px !important;
+    margin: 0 4px 0 0 !important;
+    border-radius: 2px !important;
+    background: var(--primary) !important;
+    vertical-align: -2px;
+    flex-shrink: 0;
+}
+
+/* ---------- 버튼 ---------- */
+.ui-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: var(--control-h);
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.ui-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--text-faint);
+    color: var(--text);
+}
+
+.ui-btn:disabled {
+    opacity: 0.55;
+}
+
+.ui-btn.primary {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--text-inverse);
+}
+
+.ui-btn.primary:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+}
+
+.ui-btn.danger {
+    border-color: var(--border-strong);
+    background: var(--surface);
+    color: var(--danger);
+}
+
+.ui-btn.danger:hover {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.ui-btn.ghost {
+    border-color: transparent;
+    background: transparent;
+}
+
+.ui-btn.sm {
+    height: var(--control-h-sm);
+    padding: 0 10px;
+    font-size: var(--fs-sm);
+}
+
+/* ---------- 입력창 ---------- */
+.ui-input,
+.ui-select,
+.ui-textarea {
+    width: 100%;
+    height: var(--control-h);
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-base);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.ui-textarea {
+    height: auto;
+    min-height: 96px;
+    padding: 8px 10px;
+    line-height: var(--lh-base);
+    resize: vertical;
+}
+
+.ui-input:focus,
+.ui-select:focus,
+.ui-textarea:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: var(--ring);
+}
+
+.ui-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--text-2);
+}
+
+.ui-required::after {
+    content: " *";
+    color: var(--danger);
+}
+
+/* 같은 모양을 쓰는 모든 기본 폼 요소 (본문 영역) */
+.app-main select {
+    border-radius: var(--radius);
+}
+
+.app-main input[type="checkbox"],
+.app-main input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.app-main input:disabled,
+.app-main textarea:disabled,
+.app-main select:disabled {
+    background-color: var(--surface-2) !important;
+    color: var(--text-muted);
+}
+
+.app-main input::placeholder,
+.app-main textarea::placeholder {
+    color: var(--text-faint);
+}
+
+.app-main input:focus,
+.app-main select:focus,
+.app-main textarea:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: var(--ring);
+}
+
+/* 숫자 입력 스핀 버튼 제거 (표 안 입력 속도) */
+.app-main input[type="number"]::-webkit-inner-spin-button,
+.app-main input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.app-main input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* ---------- 테이블 ---------- */
+.ui-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    font-size: var(--fs-base);
+}
+
+.ui-table th,
+.ui-table td {
+    height: var(--row-h);
+    padding: var(--cell-py) var(--cell-px);
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    color: var(--text);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.ui-table th:last-child,
+.ui-table td:last-child {
+    border-right: 0;
+}
+
+.ui-table tbody tr:last-child td,
+.ui-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.ui-table thead th,
+.ui-table th {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    white-space: nowrap;
+}
+
+.ui-table tbody tr:hover td {
+    background-color: var(--surface-hover);
+}
+
+.ui-table tr.selected td,
+.ui-table tr.is-selected td {
+    background-color: var(--surface-selected);
+}
+
+.ui-table .num,
+.ui-table td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.ui-table .total-row td,
+.ui-table tr.total td {
+    background: var(--surface-3);
+    font-weight: var(--fw-semibold);
+}
+
+.ui-table input,
+.ui-table select {
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: var(--fs-base);
+    text-align: center;
+}
+
+.ui-table-sticky thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* ---------- 통계 카드 ---------- */
+.ui-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--sp-3);
+    margin: 0 0 var(--sp-4);
+}
+
+.ui-stat {
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.ui-stat-label {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--text-muted);
+}
+
+.ui-stat-value {
+    margin-top: 4px;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 배지 / 상태 ---------- */
+.ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    color: var(--text-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    white-space: nowrap;
+}
+
+.ui-badge.success { background: var(--success-soft); color: var(--success); }
+.ui-badge.warning { background: var(--warning-soft); color: var(--warning); }
+.ui-badge.danger { background: var(--danger-soft); color: var(--danger); }
+.ui-badge.info { background: var(--info-soft); color: var(--info); }
+
+/* ---------- 모달 ---------- */
+.ui-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.45);
+}
+
+.ui-modal {
+    position: relative;
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ---------- 알림 (토스트) ---------- */
+.ui-toast-region {
+    position: fixed;
+    right: var(--sp-5);
+    bottom: var(--sp-5);
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    pointer-events: none;
+}
+
+.ui-toast {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    min-width: 220px;
+    max-width: 380px;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    pointer-events: auto;
+    animation: ui-toast-in 160ms ease-out;
+}
+
+.ui-toast.success { border-left-color: var(--success); }
+.ui-toast.success .ui-icon { color: var(--success); }
+.ui-toast.error { border-left-color: var(--danger); }
+.ui-toast.error .ui-icon { color: var(--danger); }
+
+@keyframes ui-toast-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ---------- 안내 / 빈 화면 / 로딩 ---------- */
+.ui-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-2);
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+}
+
+.ui-notice.info { background: var(--info-soft); border-color: #d3e2f8; color: var(--info); }
+.ui-notice.warning { background: var(--warning-soft); border-color: #f5dfb8; color: var(--warning); }
+.ui-notice.danger { background: var(--danger-soft); border-color: #f4cfcb; color: var(--danger); }
+
+.ui-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    min-height: 200px;
+    padding: var(--sp-8) var(--sp-4);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    text-align: center;
+}
+
+.ui-empty .ui-icon {
+    width: 28px;
+    height: 28px;
+    color: var(--text-faint);
+}
+
+.ui-empty-title {
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    color: var(--text-2);
+}
+
+.ui-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: ui-spin 0.7s linear infinite;
+}
+
+@keyframes ui-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 세션 확인 중 표시 (app-shell 이 붙기 전) */
+.app-loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2000;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    animation: ui-loading 1s ease-in-out infinite;
+}
+
+body.app-ready .app-loading-bar {
+    display: none;
+}
+
+@keyframes ui-loading {
+    from { background-position: -40% 0; }
+    to { background-position: 140% 0; }
+}
+
+/* =========================================================
+   5. 반응형
+========================================================= */
+@media (max-width: 1100px) {
+    .app-user-text {
+        display: none;
+    }
+}
+
+@media (max-width: 960px) {
+    :root {
+        --gutter: 16px;
+    }
+
+    html body.app {
+        padding-left: 0 !important;
+    }
+
+    .app-sidebar {
+        transform: translateX(-100%);
+        transition: transform 180ms ease;
+        box-shadow: none;
+    }
+
+    body.nav-open .app-sidebar {
+        transform: none;
+        box-shadow: var(--shadow-lg);
+    }
+
+    body.nav-open .app-scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 850;
+        background: rgba(17, 24, 39, 0.35);
+    }
+
+    .app-header {
+        left: 0;
+        gap: var(--sp-2);
+    }
+
+    .app-header .app-menu-btn {
+        display: inline-flex;
+    }
+
+    .app-crumb-hospital,
+    .app-crumb-sep,
+    .app-clock-inline {
+        display: none;
+    }
+
+    .app-user {
+        padding-left: var(--sp-2);
+    }
+
+    .page-title {
+        font-size: var(--fs-xl);
+    }
+}
+
+@media (max-width: 560px) {
+    .ui-toolbar {
+        padding: var(--sp-2);
+    }
+
+    .ui-toolbar-label {
+        width: 100%;
+    }
+
+    .ui-date-nav,
+    .ui-date-nav .ui-date-fields {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .ui-date-nav select {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-right: 22px;
+    }
+
+    .hospital-switch button {
+        padding: 0 8px;
+    }
+
+    .hospital-switch .hospital-name-long,
+    .hospital-badge .hospital-name-long {
+        display: none;
+    }
+
+    .app-avatar {
+        display: none;
+    }
+
+    .app-user {
+        border-left: 0;
+        padding-left: 0;
+    }
+}
+
+@media print {
+    html body.app {
+        padding: 0 !important;
+        background: #fff !important;
+    }
+
+    .app-sidebar,
+    .app-header,
+    .app-scrim,
+    .app-loading-bar,
+    .ui-toast-region {
+        display: none !important;
+    }
+
+    .app-main {
+        max-width: none !important;
+        padding: 0 !important;
+    }
+}

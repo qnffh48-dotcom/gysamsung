@@ -1,0 +1,169 @@
+rules_version = '2';
+
+// =====================================================================
+// 병원 업무관리 시스템 Firestore 보안 규칙
+// ---------------------------------------------------------------------
+// - 기본 거부: 아래에서 명시적으로 허용한 경로 외에는 모두 차단
+// - 사용자 권한은 userAccess/{uid} 문서로만 판단 (클라이언트 쓰기 불가,
+//   scripts/provision-access.mjs 로 관리자 SDK 를 통해서만 발급)
+// - 병원 데이터는 {병원ID}_{컬렉션} 형태 (gayang_closings, banghak_closings …)
+//   허용 병원 ID: gayang, banghak  (그 외 접두사는 전부 거부)
+// - 권한 기준은 public/permissions.js 와 동일하게 유지할 것
+//   (변경 시 npm run test:rules 로 확인)
+// =====================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- 사용자 권한 ----------
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function accessPath() {
+      return /databases/$(database)/documents/userAccess/$(request.auth.uid);
+    }
+
+    function hasAccessDoc() {
+      return signedIn() && exists(accessPath());
+    }
+
+    function acc() {
+      return get(accessPath()).data;
+    }
+
+    function isActive() {
+      return hasAccessDoc() && acc().get('active', true) == true;
+    }
+
+    function isSuper() {
+      return isActive() && acc().get('superAdmin', false) == true;
+    }
+
+    function profile() {
+      return acc().get('profile', '');
+    }
+
+    // 프로필 → 부서 (permissions.js PROFILES 와 동일)
+    function dept() {
+      let p = profile();
+      return p in ['admin', 'os1'] ? 'admin'
+        : p == 'desk' ? 'desk'
+        : p == 'rad' ? 'radiology'
+        : p == 'nurse' ? 'nurse'
+        : p == 'doc' ? 'doctor'
+        : p.matches('^pt[1-8]$') ? 'therapy'
+        : 'none';
+    }
+
+    function memberOf(h) {
+      return isActive() && dept() != 'none' && (
+        isSuper() ||
+        (acc().get('hospitals', []) is list && h in acc().get('hospitals', []))
+      );
+    }
+
+    function adminOf(h) {
+      return memberOf(h) && (isSuper() || dept() == 'admin');
+    }
+
+    function deptOf(h, d) {
+      return memberOf(h) && (adminOf(h) || dept() == d);
+    }
+
+    // ---------- 권한 문서: 본인 것만 읽기, 쓰기는 항상 거부 ----------
+    match /userAccess/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isSuper());
+      allow write: if false;
+    }
+
+    // ---------- 병원별 업무 데이터 ----------
+    match /{coll}/{docId} {
+
+      function validColl() {
+        return coll.matches('^(gayang|banghak)_[A-Za-z][A-Za-z0-9]*$');
+      }
+
+      function hosp() {
+        return coll.split('_')[0];
+      }
+
+      function cname() {
+        return coll.split('_')[1];
+      }
+
+      function validDocId() {
+        return docId.size() > 0 && docId.size() <= 200;
+      }
+
+      // 이번 요청에서 바뀌는 최상위 필드
+      function changedKeys() {
+        return resource == null
+          ? request.resource.data.keys()
+          : request.resource.data.diff(resource.data).affectedKeys();
+      }
+
+      // 마감일지(closings): 부서별로 자기 필드만 수정
+      function closingFieldsOk() {
+        let d = dept();
+        let keys = changedKeys();
+        return adminOf(hosp())
+          || (d == 'desk' && keys.hasOnly(['deskData', 'deskExtraData']))
+          || (d == 'nurse' && keys.hasOnly(['nurseData']))
+          || (d == 'radiology' && keys.hasOnly(['radiologyData']))
+          || (d == 'therapy'
+              && keys.hasOnly(['therapyData', 'ptData', 'deskExtraData'])
+              && therapyDeskExtraOk(keys));
+      }
+
+      // 물리치료실은 원무과 데이터 중 예약(reservation)만 수정 가능
+      function therapyDeskExtraOk(keys) {
+        return !('deskExtraData' in keys)
+          || (request.resource.data.deskExtraData is map
+              && request.resource.data.deskExtraData.diff(
+                   resource == null ? {} : resource.data.get('deskExtraData', {})
+                 ).affectedKeys().hasOnly(['reservation']));
+      }
+
+      // 사용 중인 병원별 컬렉션 목록 (새 컬렉션 추가 시 여기에도 추가)
+      function knownColl() {
+        return cname() in [
+          'schedules', 'scheduleMakers', 'scheduleSettings',
+          'lunchSchedules', 'lunchNames',
+          'mainData', 'manualContents',
+          'closings', 'nurseClosing',
+          'deskCleaning', 'xraySchedules', 'statsRows', 'purchaseRequests',
+          'nurseFluidLogs', 'nurseWorkSchedules', 'nurseSettings'
+        ];
+      }
+
+      function canRead() {
+        let n = cname();
+        let h = hosp();
+        return knownColl() && ((n in ['statsRows', 'nurseClosing']) ? adminOf(h) : memberOf(h));
+      }
+
+      function canWrite() {
+        let n = cname();
+        let h = hosp();
+        return validDocId() && (
+          // 모든 부서 (스케줄 편집은 전 직원 허용 - 기존 권한과 동일)
+          (n in ['schedules', 'scheduleMakers', 'scheduleSettings', 'lunchSchedules', 'purchaseRequests'] && memberOf(h))
+          // 관리자 전용
+          || (n in ['mainData', 'manualContents', 'lunchNames', 'statsRows', 'nurseClosing'] && adminOf(h))
+          // 부서 전용
+          || (n == 'deskCleaning' && deptOf(h, 'desk'))
+          || (n == 'xraySchedules' && deptOf(h, 'radiology'))
+          || (n in ['nurseFluidLogs', 'nurseWorkSchedules', 'nurseSettings'] && deptOf(h, 'nurse'))
+          // 마감일지: 필드 단위 부서 권한
+          || (n == 'closings' && memberOf(h) && closingFieldsOk())
+        );
+      }
+
+      allow read: if validColl() && canRead();
+      allow create, update: if validColl() && canWrite();
+      // 삭제는 병원 관리자만 (현재 화면 기능 중 문서 삭제는 없음)
+      allow delete: if validColl() && adminOf(hosp());
+    }
+  }
+}

@@ -1,0 +1,447 @@
+/*
+ * nurse.css — 간호과 전용
+ * 공통 요소는 ui.css, 부서 공통(근무표 등)은 dept.css 를 사용합니다.
+ */
+
+/* ---------- 탭 페이지 (nurse.js 가 .nurse-card 안에 탭별 페이지를 만듦) ---------- */
+.nurse-tab-page {
+    display: none;
+}
+
+.nurse-tab-page.active {
+    display: block;
+}
+
+.nurse-temp-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    min-height: 320px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.nurse-temp-page h1 {
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    color: var(--text-2);
+}
+
+.nurse-temp-page p {
+    margin: 0;
+    font-size: var(--fs-sm);
+}
+
+/* ---------- 마감일지 표 ---------- */
+.nurse-table {
+    table-layout: fixed;
+}
+
+.nurse-table .total-row td {
+    background: var(--surface-3);
+    font-weight: var(--fw-semibold);
+}
+
+/* =========================================================
+   수액
+========================================================= */
+.fluid-control-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-4);
+    margin-bottom: var(--sp-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+}
+
+.fluid-control-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-right: var(--sp-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--text-muted);
+}
+
+.fluid-control-card input,
+.fluid-control-card select {
+    height: var(--control-h);
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: var(--fs-base);
+}
+
+.fluid-control-card button {
+    height: var(--control-h);
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+}
+
+.fluid-control-card button:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.fluid-control-card .fluid-primary-btn {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--text-inverse);
+}
+
+.fluid-control-card .fluid-primary-btn:hover {
+    background: var(--primary-hover);
+    color: var(--text-inverse);
+}
+
+.fluid-view-card {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-xs);
+}
+
+.fluid-section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.fluid-section-title h2 {
+    margin: 0;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+}
+
+.fluid-section-title p {
+    margin: 2px 0 0;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+/* 하루치: 직원별 열 */
+.fluid-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.fluid-day-table,
+.fluid-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.fluid-day-table {
+    min-width: 960px;
+}
+
+.fluid-day-table th,
+.fluid-day-table td,
+.fluid-summary-table th,
+.fluid-summary-table td {
+    border: 1px solid var(--border);
+    text-align: center;
+    vertical-align: top;
+}
+
+.fluid-day-table th {
+    padding: 4px;
+    background: var(--surface-2);
+}
+
+.app-main .fluid-worker-name {
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    padding: 0 4px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    text-align: center;
+}
+
+.app-main .fluid-worker-name:hover {
+    border-color: var(--border-strong);
+}
+
+.app-main .fluid-worker-name:focus {
+    background: var(--surface);
+    border-color: var(--border-focus);
+}
+
+.fluid-worker-list {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 6px;
+}
+
+.fluid-entry-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 6px 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+}
+
+.fluid-entry-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px;
+    align-items: center;
+}
+
+.fluid-entry-row input,
+.fluid-entry-row select {
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    padding: 0 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: var(--fs-xs);
+}
+
+.fluid-visit-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    color: var(--text-muted);
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-semibold);
+}
+
+.fluid-visit-badge.new {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.fluid-visit-badge.revisit {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.fluid-remove-btn {
+    position: absolute;
+    right: 6px;
+    bottom: 5px;
+    width: 22px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-faint);
+    font-size: 15px;
+    line-height: 1;
+}
+
+.fluid-remove-btn:hover {
+    border-color: var(--border-strong);
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.fluid-add-btn {
+    width: 100%;
+    height: 28px;
+    padding: 0 4px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+}
+
+.fluid-add-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary-text);
+}
+
+/* 한달치 */
+.fluid-month-wrap {
+    padding: var(--sp-3);
+    overflow-x: auto;
+}
+
+.fluid-month-table {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.fluid-month-table th,
+.fluid-month-table td {
+    padding: 3px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.fluid-month-table th {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    text-align: center;
+}
+
+.fluid-month-table .date-head {
+    width: 58px;
+    background: var(--surface-3);
+    font-weight: var(--fw-semibold);
+    text-align: center;
+}
+
+.fluid-month-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 3px 2px;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-2xs);
+    line-height: 1.3;
+}
+
+.fluid-month-entry:last-child {
+    border-bottom: 0;
+}
+
+.fluid-month-entry span {
+    overflow-wrap: anywhere;
+}
+
+.fluid-month-entry b {
+    white-space: nowrap;
+    color: var(--primary-text);
+    font-weight: var(--fw-semibold);
+}
+
+.fluid-month-entry small {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-muted);
+    font-size: 10px;
+    line-height: 1.2;
+}
+
+/* 합계 */
+.fluid-summary-wrap {
+    padding: var(--sp-4);
+    overflow: auto;
+}
+
+.fluid-summary-table {
+    min-width: 560px;
+}
+
+.fluid-summary-table th {
+    padding: 8px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.fluid-summary-table td {
+    padding: 8px;
+    font-variant-numeric: tabular-nums;
+}
+
+.fluid-summary-table .total-row {
+    background: var(--surface-3);
+    font-weight: var(--fw-semibold);
+}
+
+.fluid-price-summary {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.fluid-price-summary td,
+.fluid-price-summary th {
+    text-align: center;
+}
+
+.fluid-price-summary td:not(:first-child) {
+    text-align: right;
+}
+
+.fluid-free-row {
+    background: var(--info-soft);
+}
+
+.fluid-summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--sp-3);
+    max-width: 680px;
+    margin: var(--sp-4) auto 0;
+}
+
+.fluid-summary-cards > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.fluid-summary-cards span {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+}
+
+.fluid-summary-cards b {
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 900px) {
+    .fluid-section-title {
+        padding: var(--sp-3);
+    }
+}

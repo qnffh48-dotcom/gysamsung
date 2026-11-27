@@ -1,0 +1,18 @@
+# public/ 폴더를 빌드 없이 그대로 배포할 때 사용되는 보수적인 캐시 정책입니다.
+# (권장 배포: npm run build → dist/ 배포. 그때는 scripts/build.mjs 가 만든 _headers 가 사용됩니다)
+# 빌드 없이 배포하면 파일 주소에 버전이 붙지 않으므로 JS/CSS 도 매번 서버에 변경 여부를 확인합니다.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: no-cache
+
+/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
+/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400

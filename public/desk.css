@@ -1,0 +1,205 @@
+/*
+ * desk.css — 원무과 전용
+ * 공통 요소는 ui.css(디자인 시스템), dept.css(부서 공통)를 사용합니다.
+ * 수납관리/예약관리/OT/청소 탭의 세부 스타일은 desk.js 가 해당 탭을 만들 때 추가합니다.
+ */
+
+/* ---------- 탭 페이지 ---------- */
+.desk-top-page {
+    display: none;
+}
+
+.desk-top-page.active {
+    display: block;
+}
+
+.desk-top-page > .desk-card:not(.ui-card) {
+    min-height: 0 !important;
+}
+
+/* ---------- 엑셀 업로드 ---------- */
+.excel-upload-buttons {
+    gap: var(--sp-2);
+}
+
+.excel-step-label {
+    margin-right: var(--sp-1);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    color: var(--text-muted);
+}
+
+.excel-arrow {
+    display: inline-flex;
+    color: var(--text-faint);
+}
+
+/* ---------- 마감일지 ---------- */
+/* 진료실 입력 (현재 화면은 room1 만 표시) */
+.room-page {
+    display: none;
+}
+
+.room-page.active {
+    display: block;
+}
+
+.desk-section .desk-card.ui-card {
+    overflow: hidden;
+}
+
+.desk-table {
+    table-layout: fixed;
+}
+
+.desk-table input {
+    text-align: right;
+}
+
+.insurance-table {
+    min-width: 640px;
+}
+
+.insurance-table th {
+    white-space: normal;
+    line-height: 1.35;
+}
+
+#insuranceTypeTable tbody td {
+    background: var(--surface) !important;
+    color: var(--text);
+    font-weight: var(--fw-medium);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+#routeSalesTable td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* 시간대별 내원 */
+.time-summary-box {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.time-summary-box .ui-stat {
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    line-height: 1.4;
+}
+
+.time-summary-box strong {
+    display: block;
+    margin-top: 4px;
+    color: var(--text);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+    font-variant-numeric: tabular-nums;
+}
+
+#timePeriodChart {
+    max-height: 280px;
+}
+
+.memo-box {
+    min-height: 120px;
+}
+
+/* ---------- 청소 ---------- */
+.cleaning-table input,
+.cleaning-table textarea,
+.cleaning-cell,
+.cleaning-cell input {
+    font-family: var(--font-sans);
+    font-weight: var(--fw-semibold);
+}
+
+#tempCleaningTable .clean-cell {
+    width: 100%;
+    height: 64px;
+    padding: 6px;
+    border: 0;
+    outline: none;
+    overflow: hidden;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    line-height: 1.45;
+    text-align: center;
+}
+
+#tempCleaningTable .clean-cell:focus {
+    background: var(--surface-selected);
+}
+
+#tempCleaningTable .clean-cell:empty::before {
+    content: attr(data-placeholder);
+    color: var(--text-faint);
+}
+
+.clean-name-songhee {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+}
+
+.pochacco-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* ---------- 예약관리 표 (정보가 많아 촘촘하게) ---------- */
+#tempReservationTable {
+    width: 100%;
+    table-layout: fixed;
+    font-size: var(--fs-xs);
+}
+
+#tempReservationTable th,
+#tempReservationTable td {
+    height: 28px;
+    padding: 2px 3px;
+}
+
+#tempReservationTable input,
+#tempReservationTable select {
+    height: 24px;
+    padding: 0 3px;
+    font-size: var(--fs-xs);
+}
+
+#tempReservationTable th:nth-child(1) { width: 42px; }
+#tempReservationTable th:nth-child(2) { width: 64px; }
+#tempReservationTable th:nth-child(3) { width: 58px; }
+#tempReservationTable th:nth-child(4) { width: 72px; }
+#tempReservationTable th:nth-child(5) { width: 58px; }
+#tempReservationTable th:nth-child(6) { width: 58px; }
+#tempReservationTable th:nth-child(7) { width: 70px; }
+#tempReservationTable th:nth-child(8) { width: 70px; }
+#tempReservationTable th:nth-child(9) { width: 78px; }
+#tempReservationTable th:nth-child(10) { width: 76px; }
+#tempReservationTable th:nth-child(11) { width: 82px; }
+#tempReservationTable th:nth-child(12) { width: 86px; }
+
+.temp-reservation-table-box,
+.temp-reservation-table-wrap {
+    overflow-x: auto !important;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 720px) {
+    .excel-step-label,
+    .excel-arrow {
+        display: none;
+    }
+
+    .time-summary-box {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

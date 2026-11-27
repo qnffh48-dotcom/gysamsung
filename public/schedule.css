@@ -1,0 +1,356 @@
+/*
+ * schedule.css — 스케줄(월간 휴무) 전용
+ * 공통 레이아웃·툴바·버튼·카드는 ui.css 를 사용합니다.
+ */
+
+/* 부서 표시색 (휴무 입력칸) — 차분한 톤 */
+.schedule-main {
+    --dept-doctor: #5b6b80;
+    --dept-doctor-soft: #f1f3f6;
+    --dept-room: #2f62a8;
+    --dept-room-soft: #edf3fb;
+    --dept-nurse: #a8466f;
+    --dept-nurse-soft: #fbf0f4;
+    --dept-desk: #9a6a12;
+    --dept-desk-soft: #fbf5e7;
+    --dept-therapy: #2f7a50;
+    --dept-therapy-soft: #eef7f1;
+}
+
+/* ---------- 툴바 / 범례 ---------- */
+.schedule-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.schedule-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.schedule-legend .legend-sep {
+    width: 1px;
+    height: 14px;
+    background: var(--border);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+}
+
+.legend-dot.doctor { background: var(--dept-doctor); }
+.legend-dot.room { background: var(--dept-room); }
+.legend-dot.nurse { background: var(--dept-nurse); }
+.legend-dot.desk { background: var(--dept-desk); }
+.legend-dot.therapy { background: var(--dept-therapy); }
+
+.legend-day {
+    font-weight: var(--fw-semibold);
+}
+
+.legend-day.sun { color: var(--sunday); }
+.legend-day.sat { color: var(--saturday); }
+
+/* ---------- 달력 ---------- */
+.schedule-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.schedule-card {
+    min-width: 920px;
+    overflow: hidden;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.day-name {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.day-name:nth-child(7) {
+    border-right: 0;
+}
+
+.day-name.sun { color: var(--sunday); }
+.day-name.sat { color: var(--saturday); }
+
+.day {
+    min-width: 0;
+    padding: 6px 6px 8px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+/* 7번째 칸마다 오른쪽 선 제거 (요일 7칸 + 날짜칸) */
+.calendar > :nth-child(7n) {
+    border-right: 0;
+}
+
+.day.empty {
+    background: var(--surface-2);
+}
+
+.day.sat {
+    background: #f8fafd;
+}
+
+.day.sun,
+.day.holiday {
+    background: #fdf8f8;
+}
+
+.day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 24px;
+    margin-bottom: 4px;
+    padding: 0 2px;
+}
+
+.date {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    font-variant-numeric: tabular-nums;
+}
+
+.day.sat .date { color: var(--saturday); }
+.day.sun .date,
+.day.holiday .date { color: var(--sunday); }
+
+.day.today .date {
+    background: var(--primary);
+    color: var(--text-inverse);
+}
+
+.holiday-name {
+    overflow: hidden;
+    color: var(--sunday);
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* ---------- 부서별 휴무 입력칸 ---------- */
+.inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.slot {
+    --c: var(--dept-doctor);
+    --c-soft: var(--dept-doctor-soft);
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    cursor: text;
+}
+
+.slot-room { --c: var(--dept-room); --c-soft: var(--dept-room-soft); }
+.slot-nurse { --c: var(--dept-nurse); --c-soft: var(--dept-nurse-soft); }
+.slot-desk { --c: var(--dept-desk); --c-soft: var(--dept-desk-soft); }
+.slot-therapy { --c: var(--dept-therapy); --c-soft: var(--dept-therapy-soft); }
+
+.slot-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+}
+
+.slot-label::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--c);
+    flex-shrink: 0;
+}
+
+.app-main .inputs textarea {
+    display: block;
+    width: 100%;
+    height: 24px;
+    min-height: 24px;
+    padding: 3px 6px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    line-height: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    resize: none;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.app-main .inputs textarea:hover {
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+/* 입력된 칸(휴무자 있음)은 부서색으로 표시 */
+.app-main .inputs textarea:not(:placeholder-shown) {
+    border-color: transparent;
+    border-left: 2px solid var(--c);
+    background: var(--c-soft);
+    font-weight: var(--fw-semibold);
+}
+
+.app-main .inputs textarea:focus {
+    border: 1px solid var(--border-focus);
+    background: var(--surface);
+    box-shadow: var(--ring);
+}
+
+.app-main .inputs textarea:disabled {
+    background: transparent !important;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 960px) {
+    .schedule-legend {
+        width: 100%;
+    }
+}
+
+/* ---------- 인쇄 (A4 가로 한 장) ---------- */
+@page {
+    size: A4 landscape;
+    margin: 6mm;
+}
+
+@media print {
+    .page-head .page-desc,
+    .page-actions,
+    .ui-step-btn,
+    .schedule-legend,
+    .ui-toolbar-label {
+        display: none !important;
+    }
+
+    .page-head {
+        margin: 0 0 2mm !important;
+    }
+
+    .page-title {
+        font-size: 14px !important;
+    }
+
+    .schedule-toolbar {
+        margin: 0 0 2mm !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+
+    .schedule-toolbar select {
+        height: auto !important;
+        padding: 0 !important;
+        border: 0 !important;
+        appearance: none;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+    }
+
+    .schedule-wrap {
+        overflow: visible !important;
+    }
+
+    .schedule-card {
+        min-width: 0 !important;
+        border: 1px solid #333 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+
+    .day-name {
+        height: 6mm !important;
+        font-size: 9px !important;
+        border-color: #333 !important;
+        background: #f2f2f2 !important;
+    }
+
+    .day {
+        padding: 1mm !important;
+        border-color: #333 !important;
+        break-inside: avoid;
+    }
+
+    .date {
+        height: 14px !important;
+        font-size: 11px !important;
+    }
+
+    .day.today .date {
+        background: none !important;
+        color: inherit !important;
+    }
+
+    .inputs {
+        gap: 0 !important;
+    }
+
+    .slot {
+        grid-template-columns: 18px minmax(0, 1fr) !important;
+    }
+
+    .slot-label {
+        font-size: 7px !important;
+    }
+
+    .slot-label::before {
+        display: none;
+    }
+
+    .app-main .inputs textarea {
+        height: 4mm !important;
+        min-height: 0 !important;
+        padding: 0 2px !important;
+        font-size: 7.5px !important;
+        line-height: 4mm !important;
+        border: 0 !important;
+    }
+}

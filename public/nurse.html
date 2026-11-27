@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>간호</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dept.css">
+    <link rel="stylesheet" href="nurse.css">
+</head>
+
+<body class="app">
+<div class="app-loading-bar" aria-hidden="true"></div>
+
+
+
+    <main class="nurse-main dept-page app-main">
+
+        <div class="page-head">
+            <div class="page-head-text">
+                <div class="page-eyebrow">부서 업무</div>
+                <h1 class="page-title">간호과</h1>
+                <p class="page-desc">마감일지, 수액 기록, 근무(OT)를 관리합니다.</p>
+            </div>
+        </div>
+
+        <div class="nurse-layout">
+
+            <div class="nurse-tabs ui-tabs" role="tablist">
+                <button type="button" class="nurse-tab ui-tab active">마감일지</button>
+                <button type="button" class="nurse-tab ui-tab">수액</button>
+                <button type="button" class="nurse-tab ui-tab">OT</button>
+                <button type="button" class="nurse-tab ui-tab">임시2</button>
+                <button type="button" class="nurse-tab ui-tab">임시3</button>
+            </div>
+
+            <div class="nurse-card">
+
+                <div class="nurse-date-bar ui-toolbar">
+                    <span class="ui-toolbar-label">마감 날짜</span>
+                    <div class="ui-date-nav">
+                        <button type="button" class="nurse-date-btn ui-step-btn" id="prevDateBtn" aria-label="이전 날짜">
+                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                        </button>
+                        <div class="nurse-date-box ui-date-fields">
+                            <select id="yearSelect" aria-label="연도"></select>
+                            <select id="monthSelect" aria-label="월"></select>
+                            <select id="daySelect" aria-label="일"></select>
+                        </div>
+                        <button type="button" class="nurse-date-btn ui-step-btn" id="nextDateBtn" aria-label="다음 날짜">
+                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <h2 class="nurse-title dept-doc-title">간호 마감일지</h2>
+
+                <section class="nurse-section ui-section">
+                    <h2 class="ui-section-title"><span class="big-dot"></span>간호 수액 · 초음파</h2>
+                    <div class="ui-card ui-scroll-x">
+                        <table class="nurse-table ui-table" id="nurseClosingTable"></table>
+                    </div>
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script type="module" src="./nurse.js"></script>
+    <script type="module" src="./role-check.js"></script>
+
+</body>
+
+</html>

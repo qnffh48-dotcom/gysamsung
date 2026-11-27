@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>방과</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dept.css">
+    <link rel="stylesheet" href="radiology.css">
+</head>
+
+<body class="app">
+<div class="app-loading-bar" aria-hidden="true"></div>
+
+
+
+
+    <main class="radiology-main dept-page app-main">
+
+    <div class="page-head">
+        <div class="page-head-text">
+            <div class="page-eyebrow">부서 업무</div>
+            <h1 class="page-title">방사선과</h1>
+            <p class="page-desc">영상의학과 마감일지와 X-ray 근무 스케줄을 관리합니다.</p>
+        </div>
+    </div>
+
+    <div class="radiology-layout">
+
+        <div class="tab-buttons ui-tabs" role="tablist">
+            <button type="button" class="tab-btn ui-tab active" data-tab="closing">마감일지</button>
+            <button type="button" class="tab-btn ui-tab" data-tab="temp1">X-ray 스케줄</button>
+            <button type="button" class="tab-btn ui-tab" data-tab="temp2">임시2</button>
+            <button type="button" class="tab-btn ui-tab" data-tab="temp3">임시3</button>
+        </div>
+
+        <div class="tab-content">
+
+            <!-- 마감일지 -->
+            <div class="tab-page active" id="closing">
+
+                <div class="radiology-date-bar ui-toolbar">
+                    <span class="ui-toolbar-label">마감 날짜</span>
+                    <div class="ui-date-nav">
+                        <button type="button" class="date-move-btn ui-step-btn" id="prevDayBtn" aria-label="이전 날짜">
+                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                        </button>
+                        <div class="date-select-box ui-date-fields">
+                            <select id="yearSelect" aria-label="연도"></select>
+                            <select id="monthSelect" aria-label="월"></select>
+                            <select id="daySelect" aria-label="일"></select>
+                        </div>
+                        <button type="button" class="date-move-btn ui-step-btn" id="nextDayBtn" aria-label="다음 날짜">
+                            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <h2 class="dept-doc-title">영상의학과 마감일지</h2>
+
+                <div class="radiology-closing-grid">
+                    <section class="ui-section">
+                        <h2 class="ui-section-title"><span class="big-dot"></span>C-arm</h2>
+                        <table class="closing-table radiology-table ui-table">
+                            <thead>
+                                <tr>
+                                    <th>구분</th>
+                                    <th>건수</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>정형외과1(정)</td>
+                                <td><input class="report-input carm-count" data-key="carm_os1" value="" inputmode="numeric" aria-label="정형외과1(정) 건수"></td>
+                            </tr>
+                            <tr>
+                                <td>신경과(노)</td>
+                                <td><input class="report-input carm-count" data-key="carm_neuro" value="" inputmode="numeric" aria-label="신경과(노) 건수"></td>
+                            </tr>
+                            <tr>
+                                <td>정형외과3(욱)</td>
+                                <td><input class="report-input carm-count" data-key="carm_os3" value="" inputmode="numeric" aria-label="정형외과3(욱) 건수"></td>
+                            </tr>
+                            <tr>
+                                <td>정형외과4(채)</td>
+                                <td><input class="report-input carm-count" data-key="carm_os4" value="" inputmode="numeric" aria-label="정형외과4(채) 건수"></td>
+                            </tr>
+                            <tr>
+                                <td>정형외과5(남)</td>
+                                <td><input class="report-input carm-count" data-key="carm_os5" value="" inputmode="numeric" aria-label="정형외과5(남) 건수"></td>
+                            </tr>
+                                <tr class="total">
+                                    <td>총합</td>
+                                    <td><input class="report-input total-input" data-key="carm_total" value="0개" readonly aria-label="C-arm 총합"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section class="ui-section">
+                        <h2 class="ui-section-title"><span class="big-dot"></span>기타 (관절조영)</h2>
+                        <table class="closing-table radiology-table ui-table">
+                            <thead>
+                                <tr>
+                                    <th>구분</th>
+                                    <th>건수</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>관절조영</td>
+                                    <td><input class="report-input" data-key="arthrogram" value="" inputmode="numeric" aria-label="관절조영 건수"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+
+            </div>
+
+            <!-- X-ray 스케줄 -->
+            <div class="tab-page" id="temp1">
+                <div class="xray-wrap">
+                    <div class="xray-month-box ui-toolbar">
+                        <span class="ui-toolbar-label">근무 월</span>
+                        <div class="ui-date-nav">
+                            <button type="button" class="ui-step-btn" onclick="changeXrayMonth(-1)" aria-label="이전 달">
+                                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                            </button>
+                            <span id="xrayTitle"></span>
+                            <button type="button" class="ui-step-btn" onclick="changeXrayMonth(1)" aria-label="다음 달">
+                                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ui-card ui-scroll-x">
+                        <table class="xray-calendar">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>월</th>
+                                    <th>화</th>
+                                    <th>수</th>
+                                    <th>목</th>
+                                    <th>금</th>
+                                    <th class="sat">토</th>
+                                </tr>
+                            </thead>
+                            <tbody id="xrayBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 임시2 -->
+            <div class="tab-page" id="temp2">
+                <div class="ui-empty">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8"/></svg>
+                    <div class="ui-empty-title">임시2</div>
+                    <div>준비 중인 화면입니다.</div>
+                </div>
+            </div>
+
+            <!-- 임시3 -->
+            <div class="tab-page" id="temp3">
+                <div class="ui-empty">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8"/></svg>
+                    <div class="ui-empty-title">임시3</div>
+                    <div>준비 중인 화면입니다.</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<script type="module" src="radiology.js"></script>
+<script type="module" src="role-check.js"></script>
+</body>
+</html>

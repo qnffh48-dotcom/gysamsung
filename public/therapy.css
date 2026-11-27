@@ -1,0 +1,607 @@
+/*
+ * therapy.css — 물리치료과 전용
+ * 공통 요소는 ui.css, 부서 공통은 dept.css 를 사용합니다.
+ */
+
+/* ---------- 상단 탭 / 툴바 ---------- */
+.therapy-toolbar .therapy-date-bar,
+.therapy-toolbar .pt-range-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+}
+
+.pt-range-bar input[type="date"] {
+    width: 150px;
+}
+
+.pt-range-sep {
+    color: var(--text-faint);
+}
+
+.pt-range-bar button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ---------- 본문 ---------- */
+.therapy-top-page {
+    display: none;
+}
+
+.therapy-top-page.active {
+    display: block;
+}
+
+.therapy-section,
+.therapy-layout {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* JS 가 만드는 화면 제목 (비급여 통합 현황, 치료사 이름) */
+.therapy-title {
+    margin: var(--sp-2) 0 var(--sp-4);
+    font-size: var(--fs-lg);
+    font-weight: var(--fw-semibold);
+    color: var(--text);
+    text-align: left;
+}
+
+/* 진료실 탭 */
+.therapy-tabs.ui-subtabs {
+    display: flex;
+    width: max-content;
+}
+
+.therapy-card {
+    padding: 0;
+    overflow-x: auto;
+}
+
+.therapy-page {
+    display: none;
+}
+
+.therapy-page.active {
+    display: block;
+}
+
+.therapy-page h3 {
+    margin: 0;
+    padding: var(--sp-3) var(--sp-4);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+}
+
+/* 물리치료 표 (JS 가 만드는 표는 .therapy-table 만 가지고 있어 공통 표 모양을 여기서 적용) */
+.therapy-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.therapy-card .therapy-table,
+.pt-therapist-detail .therapy-table {
+    border-radius: 0;
+    border-width: 0;
+}
+
+.therapy-table th,
+.therapy-table td {
+    height: var(--row-h);
+    padding: var(--cell-py) var(--cell-px);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.therapy-table th:last-child,
+.therapy-table td:last-child {
+    border-right: 0;
+}
+
+.therapy-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.therapy-table th {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.therapy-table td:first-child {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-weight: var(--fw-medium);
+}
+
+.therapy-table tbody tr:hover td {
+    background-color: var(--surface-hover);
+}
+
+.therapy-table input {
+    width: 100%;
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: var(--fs-base);
+    text-align: right;
+}
+
+.therapy-reservation-box {
+    margin-top: var(--sp-5);
+}
+
+.therapy-reservation-box .therapy-table {
+    max-width: 720px;
+}
+
+/* ---------- 치료사별 화면 ---------- */
+.pt-page-guide {
+    margin: -8px 0 var(--sp-4);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.pt-section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin: var(--sp-6) 0 var(--sp-3);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+}
+
+.pt-selected-date {
+    margin: -8px 0 var(--sp-4);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.pt-admin-card {
+    overflow-x: auto;
+}
+
+.pt-therapist-list {
+    display: grid;
+    gap: var(--sp-2);
+}
+
+.pt-therapist-detail {
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+}
+
+.pt-therapist-detail summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-5);
+    padding: var(--sp-3) var(--sp-4);
+    background: var(--surface-2);
+    font-weight: var(--fw-semibold);
+    cursor: pointer;
+}
+
+.pt-therapist-detail[open] summary {
+    border-bottom: 1px solid var(--border);
+}
+
+.pt-therapist-detail .therapy-table {
+    width: 100%;
+    margin: 0;
+}
+
+.pt-placeholder-box {
+    padding: var(--sp-6);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.pt-treatment-table input,
+.pt-patient-table input,
+.pt-summary-table input {
+    width: 100%;
+    min-width: 64px;
+}
+
+.pt-auto-value {
+    background: var(--surface-2);
+    font-weight: var(--fw-semibold);
+}
+
+.pt-summary-table th:first-child {
+    min-width: 150px;
+}
+
+.pt-treatment-table td:first-child {
+    white-space: nowrap;
+}
+
+.pt-treatment-table thead tr:first-child th {
+    background: var(--surface-3);
+}
+
+.pt-treatment-table thead tr:nth-child(2) th {
+    background: var(--surface-2);
+    font-size: var(--fs-xs);
+}
+
+.pt-item-name {
+    white-space: nowrap;
+    font-weight: var(--fw-semibold);
+}
+
+.pt-up { color: var(--danger); font-weight: var(--fw-semibold); }
+.pt-down { color: var(--info); font-weight: var(--fw-semibold); }
+.pt-same { color: var(--text-muted); font-weight: var(--fw-semibold); }
+
+.pt-patient-table tbody td.pt-patient-value {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    font-weight: var(--fw-regular) !important;
+}
+
+.therapy-auto-value {
+    background: var(--surface);
+    font-weight: var(--fw-regular);
+    text-align: center;
+}
+
+.pt-treatment-table input:disabled {
+    background: var(--surface-3) !important;
+    border-color: var(--border) !important;
+    color: var(--text-muted) !important;
+}
+
+/* 기간 조회 편집 상태 안내 */
+.pt-readonly-notice,
+.pt-editable-notice {
+    width: 100%;
+    margin: var(--sp-2) 0 var(--sp-4);
+    border-radius: var(--radius);
+}
+
+.pt-readonly-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-2);
+}
+
+.pt-readonly-notice strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--text);
+    font-size: var(--fs-sm);
+}
+
+.pt-readonly-notice p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+}
+
+.pt-readonly-icon {
+    display: inline-flex;
+    margin-top: 1px;
+    color: var(--text-muted);
+}
+
+.pt-editable-notice {
+    padding: 8px 14px;
+    border: 1px solid #cfe9dc;
+    background: var(--success-soft);
+    color: var(--success);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+}
+
+.pt-editable-notice span {
+    margin-right: 6px;
+    font-size: 9px;
+}
+
+/* =========================================================
+   비급여 치료
+========================================================= */
+.nonpay-action-row {
+    display: flex;
+    justify-content: flex-end;
+    margin: var(--sp-3) 0;
+}
+
+.nonpay-open-btn {
+    display: inline-flex;
+    align-items: center;
+    height: var(--control-h);
+    padding: 0 14px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--text-inverse);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+}
+
+.nonpay-open-btn:hover {
+    background: var(--primary-hover);
+}
+
+.nonpay-record-list {
+    margin: 0 0 var(--sp-5);
+}
+
+.nonpay-empty {
+    margin: 0 0 var(--sp-5);
+    padding: var(--sp-5);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    text-align: center;
+}
+
+.nonpay-delete-btn,
+.nonpay-detail-delete {
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--danger);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    white-space: nowrap;
+}
+
+.nonpay-delete-btn:hover,
+.nonpay-detail-delete:hover {
+    border-color: var(--danger);
+    background: var(--danger-soft);
+}
+
+.nonpay-record-table {
+    table-layout: fixed;
+}
+
+.nonpay-record-table th,
+.nonpay-record-table td {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.nonpay-group-row {
+    cursor: pointer;
+}
+
+.nonpay-group-row td:first-child {
+    color: var(--primary-text);
+    font-weight: var(--fw-semibold);
+}
+
+/* 모달 */
+.nonpay-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--sp-4);
+}
+
+.nonpay-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.45);
+}
+
+.nonpay-modal-card {
+    position: relative;
+    width: min(620px, calc(100vw - 32px));
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+    padding: var(--sp-5) var(--sp-6) var(--sp-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+}
+
+.nonpay-detail-card {
+    width: min(780px, calc(100vw - 32px));
+}
+
+.nonpay-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    margin: 0 0 var(--sp-5);
+    padding-bottom: var(--sp-4);
+    border-bottom: 1px solid var(--border);
+}
+
+.nonpay-modal-header h2 {
+    margin: 0 0 4px;
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+}
+
+.nonpay-modal-header p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.nonpay-close-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.nonpay-close-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.nonpay-close-btn .ui-icon {
+    width: 18px;
+    height: 18px;
+}
+
+.nonpay-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-4);
+}
+
+.nonpay-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.nonpay-field.full {
+    grid-column: 1 / -1;
+}
+
+.nonpay-field > span {
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--text-2);
+}
+
+.nonpay-field select,
+.nonpay-field input[type="number"],
+.nonpay-field input[type="text"],
+.nonpay-field input[type="date"] {
+    height: var(--control-h-lg);
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: var(--fs-md);
+}
+
+.nonpay-field input[readonly] {
+    background: var(--surface-2);
+    color: var(--text-muted);
+}
+
+.nonpay-category-option {
+    font-weight: var(--fw-bold);
+}
+
+.nonpay-radio-row {
+    display: flex;
+    gap: var(--sp-5);
+    height: var(--control-h-lg);
+    align-items: center;
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+}
+
+.nonpay-radio-row label,
+.nonpay-check {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+    cursor: pointer;
+}
+
+.nonpay-check {
+    height: var(--control-h-lg);
+    padding: 0 var(--sp-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-2);
+}
+
+.nonpay-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--sp-2);
+    margin-top: var(--sp-6);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--border);
+}
+
+.nonpay-detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.nonpay-detail-table th,
+.nonpay-detail-table td {
+    padding: 8px;
+    border: 1px solid var(--border);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.nonpay-detail-table th {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.nonpay-incentive-input {
+    width: 76px;
+    height: 30px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-base);
+    text-align: center;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 700px) {
+    .nonpay-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nonpay-field.full {
+        grid-column: auto;
+    }
+
+    .pt-range-bar input[type="date"] {
+        width: 140px;
+    }
+}

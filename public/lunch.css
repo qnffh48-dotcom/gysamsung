@@ -1,0 +1,239 @@
+/*
+ * lunch.css — 점심시간 전용
+ * 레이아웃(본문 너비·여백·정렬)은 ui.css 의 .app-main 을 그대로 따릅니다.
+ * 고정 너비/flex 가운데 정렬을 쓰지 않고, 넓은 표는 표 영역 안에서만 가로 스크롤합니다.
+ */
+
+/* ---------- 범례 ---------- */
+.lunch-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+}
+
+.lunch-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* ---------- 표 ---------- */
+.lunch-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.monthly-lunch-table {
+    width: 100%;
+    min-width: 1040px;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+}
+
+.monthly-lunch-table th,
+.monthly-lunch-table td {
+    height: 32px;
+    padding: 0;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.monthly-lunch-table tr > :last-child {
+    border-right: 0;
+}
+
+.monthly-lunch-table thead th {
+    height: 26px;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+}
+
+.monthly-lunch-table thead th.day-head {
+    height: 28px;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.monthly-lunch-table thead th.sun {
+    color: var(--sunday);
+}
+
+.monthly-lunch-table thead th.sat {
+    color: var(--saturday);
+}
+
+/* 부서 / 직원 열 (가로 스크롤 시 고정) */
+.monthly-lunch-table .group-head,
+.monthly-lunch-table .group-cell {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    width: 64px;
+}
+
+.monthly-lunch-table .name-head,
+.monthly-lunch-table .name-cell {
+    position: sticky;
+    left: 64px;
+    z-index: 2;
+    width: 84px;
+    box-shadow: 1px 0 0 var(--border-strong);
+}
+
+.monthly-lunch-table thead .group-head,
+.monthly-lunch-table thead .name-head {
+    z-index: 3;
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.monthly-lunch-table .group-cell {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    writing-mode: horizontal-tb;
+    word-break: keep-all;
+    line-height: 1.3;
+    padding: 0 6px;
+}
+
+.monthly-lunch-table .name-cell {
+    background: var(--surface);
+    padding: 0 4px;
+}
+
+.app-main .lunch-name-input {
+    width: 100%;
+    height: 26px;
+    padding: 0 4px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    text-align: center;
+}
+
+.app-main .lunch-name-input:hover {
+    border-color: var(--border-strong);
+}
+
+.app-main .lunch-name-input:focus {
+    border-color: var(--border-focus);
+    background: var(--surface);
+}
+
+/* 부서 구분 줄 */
+.monthly-lunch-table .group-divider td {
+    height: 4px;
+    padding: 0;
+    border-right: 0;
+    background: var(--surface-3);
+}
+
+/* 날짜 칸 */
+.lunch-cell {
+    cursor: pointer;
+    user-select: none;
+    transition: background var(--transition);
+}
+
+.lunch-cell.sat-bg {
+    background: #f8fafd;
+}
+
+.lunch-cell.sun-bg {
+    background: #fdf8f8;
+}
+
+.lunch-cell:hover {
+    background: var(--surface-hover);
+}
+
+.lunch-cell.selected-cell {
+    background: var(--surface-selected);
+    box-shadow: inset 0 0 0 2px var(--border-focus);
+}
+
+.lunch-cell.drag-copy-target {
+    background: var(--surface-selected);
+}
+
+/* 점심 시간 배지 */
+.lunch-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 20px;
+    padding: 0 4px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    color: var(--text-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.lunch-badge.time-12 { background: #edf3fb; color: #2f62a8; }
+.lunch-badge.time-13 { background: #eef7f1; color: #2f7a50; }
+.lunch-badge.time-14 { background: #fbf5e7; color: #9a6a12; }
+.lunch-badge.assist-1 { background: #f3f0fa; color: #5d4a9c; }
+.lunch-badge.assist-23 { background: var(--surface-3); color: var(--text-2); }
+
+/* ---------- 안내 ---------- */
+.lunch-help {
+    margin-top: var(--sp-3);
+    line-height: 1.6;
+}
+
+.lunch-help .ui-icon {
+    margin-top: 3px;
+    color: var(--text-muted);
+}
+
+/* ---------- 인쇄 ---------- */
+@media print {
+    .page-actions,
+    .ui-step-btn,
+    .lunch-help,
+    .lunch-legend {
+        display: none !important;
+    }
+
+    .lunch-table-wrap {
+        overflow: visible !important;
+        border: 1px solid #333 !important;
+    }
+
+    .monthly-lunch-table {
+        min-width: 0 !important;
+    }
+
+    .monthly-lunch-table .group-head,
+    .monthly-lunch-table .group-cell,
+    .monthly-lunch-table .name-head,
+    .monthly-lunch-table .name-cell {
+        position: static !important;
+    }
+}

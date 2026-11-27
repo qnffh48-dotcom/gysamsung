@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스케줄</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="schedule.css">
+</head>
+
+<body class="app">
+<div class="app-loading-bar" aria-hidden="true"></div>
+
+<main class="schedule-main app-main">
+
+    <div class="page-head">
+        <div class="page-head-text">
+            <div class="page-eyebrow">업무</div>
+            <h1 class="page-title">스케줄</h1>
+            <p class="page-desc">부서별 월간 휴무 현황입니다. 칸에 입력하면 자동으로 저장됩니다.</p>
+        </div>
+        <div class="page-actions schedule-actions">
+            <a class="ui-btn" href="lunch.html">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+                점심시간
+            </a>
+            <a class="ui-btn" href="schedule-maker.html">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M12 13v5M9.5 15.5h5"/></svg>
+                스케줄 생성
+            </a>
+            <button type="button" class="ui-btn" onclick="printScheduleOnly()" id="schedulePrintBtn">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>
+                인쇄
+            </button>
+        </div>
+    </div>
+
+    <div class="ui-toolbar schedule-toolbar top-bar">
+        <span class="ui-toolbar-label">조회 월</span>
+        <div class="ui-date-nav">
+            <button type="button" class="ui-step-btn" onclick="prevMonth();" aria-label="이전 달">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <div class="ui-date-fields month-title">
+                <span id="monthText" hidden></span>
+                <select id="yearSelect" aria-label="연도" onchange="changeDate();"></select>
+                <select id="monthSelect" aria-label="월" onchange="changeDate();"></select>
+            </div>
+            <button type="button" class="ui-step-btn" onclick="nextMonth();" aria-label="다음 달">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+        </div>
+
+        <span class="ui-toolbar-spacer"></span>
+
+        <ul class="schedule-legend" aria-label="범례">
+            <li><span class="legend-dot doctor"></span>의사</li>
+            <li><span class="legend-dot room"></span>방사선과</li>
+            <li><span class="legend-dot nurse"></span>간호과</li>
+            <li><span class="legend-dot desk"></span>원무과</li>
+            <li><span class="legend-dot therapy"></span>물리치료과</li>
+            <li class="legend-sep"></li>
+            <li><span class="legend-day sun">일</span>일요일·공휴일</li>
+            <li><span class="legend-day sat">토</span>토요일</li>
+        </ul>
+    </div>
+
+    <div class="schedule-wrap">
+        <div class="schedule-card ui-card">
+            <div class="calendar" id="calendar" aria-label="월간 휴무 달력"></div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+    const today = new Date();
+
+    let currentYear = today.getFullYear();
+    let currentMonth = today.getMonth();
+
+    const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+
+    /* 칸 순서 = 저장 필드 (schedule.js 가 class 이름으로 저장) */
+    const scheduleRows = [
+        { key: "doctor", label: "의사" },
+        { key: "room", label: "방과" },
+        { key: "nurse", label: "간호" },
+        { key: "desk", label: "원무" },
+        { key: "therapy", label: "물치" }
+    ];
+
+    /* 공휴일 */
+    const holidays = {
+        "2026-1-1": "신정",
+        "2026-2-16": "설날 연휴",
+        "2026-2-17": "설날",
+        "2026-2-18": "설날 연휴",
+        "2026-3-1": "삼일절",
+        "2026-5-5": "어린이날",
+        "2026-6-6": "현충일",
+        "2026-8-15": "광복절",
+        "2026-9-24": "추석 연휴",
+        "2026-9-25": "추석",
+        "2026-9-26": "추석 연휴",
+        "2026-10-3": "개천절",
+        "2026-10-9": "한글날",
+        "2026-12-25": "크리스마스"
+    };
+
+    // 년도/월 select 생성
+    function setupSelects() {
+        const yearSelect = document.getElementById("yearSelect");
+        const monthSelect = document.getElementById("monthSelect");
+
+        let years = "";
+        for (let y = 2020; y <= 2035; y++) {
+            years += `<option value="${y}">${y}년</option>`;
+        }
+        yearSelect.innerHTML = years;
+
+        let months = "";
+        for (let m = 1; m <= 12; m++) {
+            months += `<option value="${m - 1}">${m}월</option>`;
+        }
+        monthSelect.innerHTML = months;
+
+        yearSelect.value = currentYear;
+        monthSelect.value = currentMonth;
+    }
+
+    // 달력 렌더
+    function renderCalendar() {
+        const calendar = document.getElementById("calendar");
+
+        let html = dayNames.map((day, i) => {
+            const cls = i === 0 ? " sun" : i === 6 ? " sat" : "";
+            return `<div class="day-name${cls}">${day}</div>`;
+        }).join("");
+
+        const startDay = new Date(currentYear, currentMonth, 1).getDay();
+        const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+        for (let i = 0; i < startDay; i++) {
+            html += `<div class="day empty" aria-hidden="true"></div>`;
+        }
+
+        const now = new Date();
+
+        for (let date = 1; date <= lastDate; date++) {
+            const dayOfWeek = new Date(currentYear, currentMonth, date).getDay();
+            const key = `${currentYear}-${currentMonth + 1}-${date}`;
+            const holiday = holidays[key] || "";
+
+            const classes = ["day"];
+            if (dayOfWeek === 0) classes.push("sun");
+            if (dayOfWeek === 6) classes.push("sat");
+            if (holiday) classes.push("holiday");
+            if (now.getFullYear() === currentYear && now.getMonth() === currentMonth && now.getDate() === date) {
+                classes.push("today");
+            }
+
+            const rows = scheduleRows.map(row => `
+                <label class="slot slot-${row.key}">
+                    <span class="slot-label">${row.label}</span>
+                    <textarea class="${row.key}" data-date="${key}" rows="1" placeholder=" " aria-label="${date}일 ${row.label} 휴무"></textarea>
+                </label>`).join("");
+
+            html += `
+                <div class="${classes.join(" ")}">
+                    <div class="day-head">
+                        <span class="date">${date}</span>
+                        ${holiday ? `<span class="holiday-name">${holiday}</span>` : ""}
+                    </div>
+                    <div class="inputs">${rows}</div>
+                </div>`;
+        }
+
+        calendar.innerHTML = html;
+
+        document.getElementById("yearSelect").value = currentYear;
+        document.getElementById("monthSelect").value = currentMonth;
+    }
+
+    // 이전달
+    function prevMonth() {
+        currentMonth--;
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+        renderCalendar();
+    }
+
+    // 다음달
+    function nextMonth() {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        renderCalendar();
+    }
+
+    // 직접 선택
+    function changeDate() {
+        currentYear = parseInt(document.getElementById("yearSelect").value);
+        currentMonth = parseInt(document.getElementById("monthSelect").value);
+        renderCalendar();
+    }
+
+    setupSelects();
+    renderCalendar();
+</script>
+
+<script type="module" src="schedule.js"></script>
+<script type="module" src="role-check.js"></script>
+</body>
+</html>

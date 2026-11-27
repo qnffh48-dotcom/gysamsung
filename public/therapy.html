@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>물리치료</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dept.css">
+    <link rel="stylesheet" href="therapy.css">
+
+
+</head>
+
+<body class="app">
+<div class="app-loading-bar" aria-hidden="true"></div>
+
+
+
+<main class="therapy-main dept-page app-main">
+
+    <div class="page-head">
+        <div class="page-head-text">
+            <div class="page-eyebrow">부서 업무</div>
+            <h1 class="page-title">물리치료과</h1>
+            <p class="page-desc">진료실별 마감일지, 비급여 치료, 치료사별 현황을 관리합니다.</p>
+        </div>
+    </div>
+
+    <div class="therapy-top-tabs ui-tabs" role="tablist">
+        <button type="button" class="therapy-top-tab ui-tab active" data-tab="therapy-main-page">마감일지</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-nonpay-page">비급여</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-temp1">최주연</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-temp2">하영진</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-temp3">김민지</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-temp4">박수진</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-temp5">박영민</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-temp6">이혜영</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-temp7">이나현</button>
+        <button type="button" class="therapy-top-tab ui-tab" data-tab="therapy-temp8">정이제</button>
+    </div>
+
+    <div class="therapy-toolbar ui-toolbar" id="closingDateToolbar">
+        <div class="therapy-date-bar">
+            <span class="toolbar-label ui-toolbar-label">입력 날짜</span>
+            <div class="ui-date-nav">
+                <button type="button" class="therapy-date-btn ui-step-btn" id="prevDay" aria-label="이전 날짜">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                </button>
+                <div class="therapy-date-box ui-date-fields">
+                    <select id="therapyYear" aria-label="연도"></select>
+                    <select id="therapyMonth" aria-label="월"></select>
+                    <select id="therapyDay" aria-label="일"></select>
+                </div>
+                <button type="button" class="therapy-date-btn ui-step-btn" id="nextDay" aria-label="다음 날짜">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="therapy-toolbar ui-toolbar" id="ptRangeToolbar" hidden>
+        <div class="pt-range-bar">
+            <span class="toolbar-label ui-toolbar-label">기간별 현황</span>
+            <input type="date" id="ptRangeStart" class="ui-input" aria-label="시작일">
+            <span class="pt-range-sep">~</span>
+            <input type="date" id="ptRangeEnd" class="ui-input" aria-label="종료일">
+            <button type="button" id="ptRangeSearchBtn" class="ui-btn primary">기간 조회</button>
+        </div>
+    </div>
+
+    <div class="therapy-top-page active" id="therapy-main-page">
+
+        <section class="therapy-section">
+
+
+            <h2 class="therapy-title dept-doc-title">물리치료 마감일지</h2>
+
+            <div class="therapy-layout">
+
+                <div class="therapy-tabs ui-subtabs">
+
+                    <button type="button" class="therapy-tab ui-subtab active" onclick="openTherapyRoom(event, 'therapyRoom1')">1진료실</button>
+
+                    <button type="button" class="therapy-tab ui-subtab" onclick="openTherapyRoom(event, 'therapyRoom2')">2진료실</button>
+
+                    <button type="button" class="therapy-tab ui-subtab" onclick="openTherapyRoom(event, 'therapyRoom3')">3진료실</button>
+
+                    <button type="button" class="therapy-tab ui-subtab" onclick="openTherapyRoom(event, 'therapyRoom4')">4진료실</button>
+
+                    <button type="button" class="therapy-tab ui-subtab" onclick="openTherapyRoom(event, 'therapyRoom5')">5진료실</button>
+
+                </div>
+
+                <div class="therapy-card ui-card">
+
+                    <div id="therapyRoom1" class="therapy-page active"></div>
+                    <div id="therapyRoom2" class="therapy-page"></div>
+                    <div id="therapyRoom3" class="therapy-page"></div>
+                    <div id="therapyRoom4" class="therapy-page"></div>
+                    <div id="therapyRoom5" class="therapy-page"></div>
+
+                </div>
+
+                <div class="therapy-reservation-box">
+
+                    <h3 class="ui-section-title"><span class="big-dot"></span>예약환자 내원 정보</h3>
+
+                    <table class="therapy-table ui-table">
+
+                        <thead>
+                            <tr>
+                                <th>구분</th>
+                                <th>예약</th>
+                                <th>변경</th>
+                                <th>취소</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+
+
+                            <tr>
+                                <td>충격파</td>
+                                <td>
+                                    <input type="number" id="shockReserve" value="0"
+                                        oninput="saveReservationInput('충격파', '예약', this.value)">
+                                </td>
+                                <td>
+                                    <input type="number" id="shockChange" value="0"
+                                        oninput="saveReservationInput('충격파', '변경', this.value)">
+                                </td>
+                                <td>
+                                    <input type="number" id="shockCancel" value="0"
+                                        oninput="saveReservationInput('충격파', '취소', this.value)">
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="therapy-top-page" id="therapy-nonpay-page"></div>
+
+    <div class="therapy-top-page" id="therapy-temp1"></div>
+    <div class="therapy-top-page" id="therapy-temp2"></div>
+    <div class="therapy-top-page" id="therapy-temp3"></div>
+    <div class="therapy-top-page" id="therapy-temp4"></div>
+    <div class="therapy-top-page" id="therapy-temp5"></div>
+    <div class="therapy-top-page" id="therapy-temp6"></div>
+    <div class="therapy-top-page" id="therapy-temp7"></div>
+    <div class="therapy-top-page" id="therapy-temp8"></div>
+
+</main>
+
+
+<div class="nonpay-modal" id="nonpayModal" hidden>
+    <div class="nonpay-modal-backdrop" onclick="closeNonpayModal()"></div>
+    <div class="nonpay-modal-card" role="dialog" aria-modal="true" aria-labelledby="nonpayModalTitle">
+        <div class="nonpay-modal-header">
+            <div>
+                <h2 id="nonpayModalTitle">비급여치료 입력</h2>
+                <p>물리치료사: <strong id="nonpayTherapistLabel"></strong></p>
+            </div>
+            <button type="button" class="nonpay-close-btn" onclick="closeNonpayModal()" aria-label="닫기"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <form id="nonpayForm" onsubmit="saveNonpayRecord(event)">
+            <div class="nonpay-form-grid">
+                <label class="nonpay-field full"><span class="ui-required">치료 날짜</span><input type="date" id="nonpayTreatmentDate" required></label>
+                <label class="nonpay-field"><span class="ui-required">차트번호</span><input type="text" id="nonpayChartNumber" required placeholder="차트번호 입력" autocomplete="off"></label>
+                <label class="nonpay-field"><span class="ui-required">환자 이름</span><input type="text" id="nonpayPatientName" required placeholder="환자 이름 입력" autocomplete="off"></label>
+                <label class="nonpay-field full"><span class="ui-required">환자 구분</span><div class="nonpay-radio-row">
+                    <label><input type="radio" name="nonpayPatientType" value="신환" required> 신환</label>
+                    <label><input type="radio" name="nonpayPatientType" value="재진" required> 재진</label>
+                </div></label>
+                <label class="nonpay-field"><span class="ui-required">진료실</span><select id="nonpayRoom" required>
+                    <option value="">선택</option><option value="1">1진료실</option><option value="2">2진료실</option><option value="3">3진료실</option><option value="4">4진료실</option><option value="5">5진료실</option>
+                </select></label>
+                <label class="nonpay-field"><span class="ui-required">치료 항목</span><select id="nonpayItem" required>
+                    <option value="">선택</option>
+                    <option class="nonpay-category-option" value="페인스크램블러">페인스크램블러</option>
+                    <optgroup label="페인스크램블러 세부 항목"><option>PS33</option><option>PS55</option></optgroup>
+                    <option class="nonpay-category-option" value="신장분사">신장분사</option>
+                    <optgroup label="신장분사 세부 항목"><option>CRYO2</option><option>CRYO3</option><option>CRYO4</option><option>CRYO5</option><option>CRYO6</option><option>CRYO9</option><option>CRYO15</option></optgroup>
+                    <option class="nonpay-category-option" value="충격파">충격파</option>
+                    <optgroup label="충격파 세부 항목"><option>충격파F</option><option>충격파2</option><option>충격파4</option><option>충격파6</option><option>충격파7</option><option>충격파10</option><option>충격파11</option><option>충격파15</option><option>충격파16</option></optgroup>
+                    <option class="nonpay-category-option" value="리푸스">리푸스</option>
+                </select></label>
+                <label class="nonpay-field"><span>매출 금액</span><input type="number" id="nonpayAmount" min="0" step="100" placeholder="금액 입력"></label>
+                <label class="nonpay-field"><span>인센티브율 (%)</span><input type="number" id="nonpayIncentiveRate" value="7" readonly aria-readonly="true" title="인센티브율은 7%로 고정됩니다."></label>
+                <label class="nonpay-check"><input type="checkbox" id="nonpayConsultation"> 상담</label>
+                <label class="nonpay-check"><input type="checkbox" id="nonpayReservation"> 예약</label>
+            </div>
+            <div class="nonpay-modal-actions"><button type="button" class="nonpay-cancel-btn ui-btn" onclick="closeNonpayModal()">취소</button><button type="submit" class="nonpay-save-btn ui-btn primary">저장</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="nonpay-modal" id="nonpayDetailModal" hidden>
+    <div class="nonpay-modal-backdrop" onclick="closeNonpayDetailModal()"></div>
+    <div class="nonpay-modal-card nonpay-detail-card" role="dialog" aria-modal="true" aria-labelledby="nonpayDetailTitle">
+        <div class="nonpay-modal-header">
+            <div><h2 id="nonpayDetailTitle">치료 환자 내역</h2><p id="nonpayDetailSummary"></p></div>
+            <button type="button" class="nonpay-close-btn" onclick="closeNonpayDetailModal()" aria-label="닫기"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div id="nonpayDetailBody"></div>
+        <div class="nonpay-modal-actions"><button type="button" class="nonpay-cancel-btn ui-btn" onclick="closeNonpayDetailModal()">닫기</button></div>
+    </div>
+</div>
+
+
+<script type="module" src="therapy.js"></script>
+<script type="module" src="role-check.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+/*
+ * schedule-maker.css — 스케줄 생성 전용
+ * 페이지 제목·탭·버튼·카드는 ui.css 공통 컴포넌트를 사용하고,
+ * 여기에는 이 화면에만 있는 배치(요일별 조건, 휴가 선택, 생성 결과 달력)만 둡니다.
+ */
+
+/* ---------- 부서 선택 ---------- */
+.department-tabs-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    margin: 0 0 var(--sp-4);
+    flex-wrap: wrap;
+}
+
+.department-tabs-wrap .ui-subtabs {
+    margin: 0;
+}
+
+.active-department-label {
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+    white-space: nowrap;
+}
+
+.active-department-label strong {
+    margin-left: 4px;
+    color: var(--text);
+    font-weight: var(--fw-semibold);
+}
+
+.hidden-department-select {
+    display: none !important;
+}
+
+/* ---------- 카드 ---------- */
+.maker-card {
+    margin-bottom: var(--sp-4);
+    padding: var(--sp-4) var(--sp-5) var(--sp-5);
+}
+
+.card-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-3);
+}
+
+.maker-card h2 {
+    margin: 0 0 var(--sp-3);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+}
+
+.maker-card h3 {
+    margin: var(--sp-4) 0 var(--sp-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.hint {
+    margin: -4px 0 var(--sp-3);
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.save-status {
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--text-muted);
+}
+
+.save-status.success { color: var(--success); }
+.save-status.error { color: var(--danger); }
+.save-status.loading { color: var(--info); }
+
+/* ---------- 입력 ---------- */
+.schedule-maker-page label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+}
+
+.schedule-maker-page input:not([type="checkbox"]):not([type="radio"]),
+.schedule-maker-page select {
+    width: 100%;
+    height: var(--control-h);
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-base);
+}
+
+.top-grid,
+.employee-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(140px, 1fr));
+    gap: var(--sp-3);
+}
+
+/* 요일별 조건 */
+.day-row {
+    display: grid;
+    grid-template-columns: 80px repeat(3, minmax(120px, 1fr)) 2fr;
+    gap: var(--sp-3);
+    align-items: end;
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.day-row:last-child {
+    border-bottom: 0;
+}
+
+.day-title {
+    align-self: center;
+    padding-top: 18px;
+    color: var(--text);
+    font-weight: var(--fw-semibold);
+}
+
+.fixed-members,
+.vacation-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+
+.schedule-maker-page .fixed-members label,
+.schedule-maker-page .vacation-days label {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    font-variant-numeric: tabular-nums;
+}
+
+/* want 휴무 / 휴가 */
+.want-person {
+    display: grid;
+    grid-template-columns: 120px 220px;
+    gap: var(--sp-3);
+    align-items: center;
+    margin-bottom: var(--sp-2);
+}
+
+.want-person-name,
+.vacation-name {
+    color: var(--text);
+    font-weight: var(--fw-semibold);
+}
+
+.vacation-person {
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.vacation-person:last-child {
+    border-bottom: 0;
+}
+
+.vacation-days {
+    margin-top: var(--sp-2);
+}
+
+.schedule-maker-page .sunday,
+.schedule-maker-page .sun {
+    color: var(--sunday) !important;
+}
+
+.schedule-maker-page .saturday,
+.schedule-maker-page .sat {
+    color: var(--saturday) !important;
+}
+
+.other-month-label {
+    opacity: 0.4;
+}
+
+/* ---------- 하단 작업 버튼 ---------- */
+.header-actions,
+.button-row {
+    display: flex;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+}
+
+.sticky-actions {
+    position: sticky;
+    bottom: var(--sp-3);
+    z-index: 20;
+    margin-bottom: var(--sp-4);
+    padding: var(--sp-2) var(--sp-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+}
+
+/* ---------- 생성 결과 ---------- */
+.calendar-wrap {
+    overflow-x: auto;
+}
+
+.calendar-table,
+.summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--surface);
+    font-variant-numeric: tabular-nums;
+}
+
+.calendar-table th,
+.calendar-table td,
+.summary-table th,
+.summary-table td {
+    padding: 8px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+}
+
+.calendar-table th,
+.summary-table th {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.calendar-table td {
+    min-width: 140px;
+    height: 112px;
+}
+
+.other-month {
+    background: var(--surface-2);
+    opacity: 0.55;
+}
+
+.date-line {
+    margin-bottom: 6px;
+    font-weight: var(--fw-semibold);
+}
+
+.worker-line,
+.off-line {
+    margin-bottom: 6px;
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+}
+
+.worker-label,
+.off-label {
+    color: var(--text-muted);
+    font-weight: var(--fw-semibold);
+}
+
+.warning,
+.warning-box {
+    color: var(--danger);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+}
+
+.vacation-mark {
+    color: var(--danger);
+    font-weight: var(--fw-semibold);
+}
+
+.want-mark {
+    color: var(--warning);
+    font-weight: var(--fw-semibold);
+}
+
+.balance-box,
+.warning-box {
+    margin-top: var(--sp-4);
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-2);
+}
+
+.balance-plus { color: var(--danger); font-weight: var(--fw-semibold); }
+.balance-minus { color: var(--info); font-weight: var(--fw-semibold); }
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1100px) {
+    .top-grid,
+    .employee-grid {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+    }
+
+    .day-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .day-title {
+        grid-column: 1 / -1;
+        padding-top: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .top-grid,
+    .employee-grid,
+    .day-row,
+    .want-person {
+        grid-template-columns: 1fr;
+    }
+}

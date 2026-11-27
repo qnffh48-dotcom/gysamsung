@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>원무</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dept.css">
+    <link rel="stylesheet" href="desk.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2"></script>
+</head>
+
+<body class="app">
+<div class="app-loading-bar" aria-hidden="true"></div>
+
+<main class="desk-main dept-page app-main">
+
+    <div class="page-head">
+        <div class="page-head-text">
+            <div class="page-eyebrow">부서 업무</div>
+            <h1 class="page-title">원무과</h1>
+            <p class="page-desc">마감일지, 수납관리, 예약관리, OT, 청소 당번을 관리합니다.</p>
+        </div>
+
+        <div class="page-actions excel-upload-buttons">
+            <span class="excel-step-label">엑셀 업로드</span>
+            <button type="button" class="ui-btn excel-btn"
+                    onclick="document.getElementById('dailyExcelInput').click()">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                일일 환자 집계
+            </button>
+            <span class="excel-arrow" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+            </span>
+            <button type="button" class="ui-btn excel-btn"
+                    onclick="document.getElementById('routeExcelInput').click()">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+                내원경로
+            </button>
+
+            <input type="file" id="dailyExcelInput" accept=".xlsx,.xls" hidden>
+            <input type="file" id="routeExcelInput" accept=".xlsx,.xls" hidden>
+        </div>
+    </div>
+
+    <div class="desk-top-tabs ui-tabs" role="tablist">
+        <button type="button" class="desk-top-tab ui-tab active" data-tab="desk-main-page">마감일지</button>
+        <button type="button" class="desk-top-tab ui-tab" data-tab="desk-temp1">수납관리</button>
+        <button type="button" class="desk-top-tab ui-tab" data-tab="desk-temp2">예약관리</button>
+        <button type="button" class="desk-top-tab ui-tab" data-tab="desk-temp3">OT</button>
+        <button type="button" class="desk-top-tab ui-tab" data-tab="desk-temp4">청소</button>
+    </div>
+
+    <div class="desk-top-page active" id="desk-main-page">
+
+        <div class="desk-date-bar ui-toolbar">
+            <span class="ui-toolbar-label">마감 날짜</span>
+            <div class="ui-date-nav">
+                <button type="button" class="desk-date-btn ui-step-btn" id="prevDay" aria-label="이전 날짜">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                </button>
+                <div class="desk-date-box ui-date-fields">
+                    <select id="deskYear" aria-label="연도"></select>
+                    <select id="deskMonth" aria-label="월"></select>
+                    <select id="deskDay" aria-label="일"></select>
+                </div>
+                <button type="button" class="desk-date-btn ui-step-btn" id="nextDay" aria-label="다음 날짜">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <h2 class="desk-title dept-doc-title">원무과 마감일지</h2>
+
+        <section class="desk-section ui-section">
+            <h2 class="ui-section-title"><span class="big-dot"></span>수납 정보 입력</h2>
+
+            <div class="desk-card ui-card">
+                <div id="room1" class="room-page active"></div>
+                <div id="room2" class="room-page"></div>
+                <div id="room3" class="room-page"></div>
+                <div id="room4" class="room-page"></div>
+                <div id="room5" class="room-page"></div>
+            </div>
+        </section>
+
+        <section class="desk-section ui-section">
+            <h2 class="ui-section-title"><span class="big-dot"></span>예약환자 내원 정보 입력</h2>
+
+            <div class="desk-card ui-card">
+                <table class="desk-table ui-table">
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>예약</th>
+                            <th>변경</th>
+                            <th>취소</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>주사</td>
+                            <td><input></td>
+                            <td><input></td>
+                            <td><input></td>
+                        </tr>
+                        <tr>
+                            <td>경과</td>
+                            <td><input></td>
+                            <td><input></td>
+                            <td><input></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="desk-section ui-section">
+            <h2 class="ui-section-title"><span class="big-dot"></span>주사 환자 예약 현황</h2>
+
+            <div class="desk-card ui-card">
+                <table class="desk-table ui-table">
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>초진 X block</th>
+                            <th>재진 X block</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>X</td>
+                            <td><input></td>
+                            <td><input></td>
+                        </tr>
+                        <tr>
+                            <td>주사경과만</td>
+                            <td><input></td>
+                            <td><input></td>
+                        </tr>
+                        <tr>
+                            <td>주사만</td>
+                            <td><input></td>
+                            <td><input></td>
+                        </tr>
+                        <tr>
+                            <td>주사경과+주사</td>
+                            <td><input></td>
+                            <td><input></td>
+                        </tr>
+                        <tr>
+                            <td>이외예약O</td>
+                            <td><input></td>
+                            <td><input></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="desk-section ui-section">
+            <h2 class="ui-section-title"><span class="big-dot"></span>유형별 내원</h2>
+
+            <div class="desk-card ui-card ui-scroll-x">
+                <table class="desk-table ui-table insurance-table" id="insuranceTypeTable">
+                    <thead>
+                        <tr>
+                            <th>국민건강보험</th>
+                            <th>보호1·2종</th>
+                            <th>자보-청구분</th>
+                            <th>일반</th>
+                            <th>국민건강보험(차상위1종)</th>
+                            <th>국민건강보험(차상위2종)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="desk-section ui-section">
+            <h2 class="ui-section-title"><span class="big-dot"></span>시간대별 내원 현황</h2>
+
+            <div class="desk-card ui-card ui-card-body">
+                <div class="time-summary-box ui-stats">
+                    <div class="ui-stat">오전<br><strong id="morningCount">0명</strong></div>
+                    <div class="ui-stat">오후<br><strong id="afternoonCount">0명</strong></div>
+                    <div class="ui-stat">저녁<br><strong id="eveningCount">0명</strong></div>
+                </div>
+
+                <canvas id="timePeriodChart"></canvas>
+            </div>
+        </section>
+
+        <section class="desk-section ui-section">
+            <h2 class="ui-section-title"><span class="big-dot"></span>내원 경로</h2>
+
+            <div class="desk-card ui-card">
+                <table class="desk-table ui-table" id="routeSalesTable">
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>내원수</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="desk-section ui-section">
+            <h2 class="ui-section-title"><span class="big-dot"></span>특이사항 입력</h2>
+
+            <div class="desk-card ui-card ui-card-body">
+                <textarea class="memo-box ui-textarea" placeholder="특이사항을 입력하세요"></textarea>
+            </div>
+        </section>
+    </div>
+
+    <div class="desk-top-page" id="desk-temp1">
+        <div class="desk-card" style="min-height:500px;"></div>
+    </div>
+
+    <div class="desk-top-page" id="desk-temp2">
+        <div class="desk-card" style="min-height:500px;"></div>
+    </div>
+
+    <div class="desk-top-page" id="desk-temp3">
+        <div class="desk-card" style="min-height:500px;"></div>
+    </div>
+
+    <div class="desk-top-page" id="desk-temp4">
+        <div class="desk-card" style="min-height:500px;"></div>
+    </div>
+
+</main>
+
+<script type="module" src="desk.js"></script>
+<script type="module" src="role-check.js"></script>
+</body>
+</html>

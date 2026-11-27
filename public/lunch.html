@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>점심시간</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="lunch.css">
+</head>
+
+<body class="app">
+<div class="app-loading-bar" aria-hidden="true"></div>
+
+
+
+    <main class="lunch-main app-main">
+
+        <div class="page-head">
+            <div class="page-head-text">
+                <div class="page-eyebrow">업무</div>
+                <h1 class="page-title">점심시간</h1>
+                <p class="page-desc">직원별 월간 점심시간표입니다. 칸을 클릭하면 바로 저장됩니다.</p>
+            </div>
+            <div class="page-actions">
+                <a class="ui-btn" href="schedule.html">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>
+                    스케줄
+                </a>
+            </div>
+        </div>
+
+        <div class="ui-toolbar lunch-top-bar">
+            <span class="ui-toolbar-label">조회 월</span>
+            <div class="ui-date-nav">
+                <button class="lunch-move-btn ui-step-btn" type="button" onclick="changeLunchMonth(-1)" aria-label="이전 달">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+                </button>
+                <div class="lunch-date-box ui-date-fields">
+                    <select id="lunchYearSelect" aria-label="연도"></select>
+                    <select id="lunchMonthSelect" aria-label="월"></select>
+                </div>
+                <button class="lunch-move-btn ui-step-btn" type="button" onclick="changeLunchMonth(1)" aria-label="다음 달">
+                    <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+                </button>
+            </div>
+
+            <span class="ui-toolbar-spacer"></span>
+
+            <ul class="lunch-legend" aria-label="범례">
+                <li><span class="lunch-badge time-12">12</span>12시</li>
+                <li><span class="lunch-badge time-13">13</span>13시</li>
+                <li><span class="lunch-badge time-14">14</span>14시</li>
+                <li><span class="lunch-badge assist-1">1진</span></li>
+                <li><span class="lunch-badge assist-23">2진</span></li>
+            </ul>
+        </div>
+
+        <section class="ui-section lunch-card">
+            <h2 class="ui-section-title lunch-sub-header"><span class="big-dot"></span>월간 점심시간표</h2>
+
+            <div class="ui-card lunch-table-wrap">
+                <table class="monthly-lunch-table" id="monthlyLunchTable"></table>
+            </div>
+
+            <div class="ui-notice lunch-help">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <div>
+                    칸을 클릭하면 빈칸 → 12 → 13 → 14 → 1진 → 2,3진 → 빈칸 순서로 바뀝니다.
+                    <b>ESC</b>를 누르면 선택한 칸이 빈칸이 되고, 드래그하면 여러 칸을 한 번에 바꿀 수 있습니다.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module" src="./lunch.js"></script>
+    <script type="module" src="./role-check.js"></script>
+
+</body>
+
+</html>

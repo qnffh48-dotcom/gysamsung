@@ -1,0 +1,319 @@
+/*
+ * login.css — 로그인 화면 전용 (색상·글꼴·컨트롤은 ui.css 토큰 사용)
+ */
+
+.login-body {
+    min-height: 100vh;
+    margin: 0;
+    background:
+        linear-gradient(var(--primary), var(--primary)) top / 100% 3px no-repeat,
+        var(--bg);
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-5);
+    padding: var(--sp-8) var(--sp-4);
+}
+
+/* ---------- 카드 ---------- */
+.login-card {
+    width: 100%;
+    max-width: 400px;
+    padding: var(--sp-8) var(--sp-8) var(--sp-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.login-brand {
+    margin-bottom: var(--sp-6);
+    text-align: center;
+}
+
+.login-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-3);
+    margin: -8px 0 var(--sp-4);
+}
+
+/* 가양 로고 이미지는 여백이 넓어 실제 표시 크기를 맞추기 위해 크게 지정 */
+.login-logo-gayang {
+    height: 96px;
+    width: auto;
+    margin: -10px -6px;
+}
+
+.login-logo-banghak {
+    height: 34px;
+    width: auto;
+}
+
+.login-logo-sep {
+    width: 1px;
+    height: 32px;
+    background: var(--border-strong);
+}
+
+.login-brand h1 {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-bold);
+}
+
+.login-subtitle {
+    margin: 6px 0 0;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+/* ---------- 입력 ---------- */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.login-label {
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+}
+
+.login-input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-input-box > .ui-icon {
+    position: absolute;
+    left: 12px;
+    color: var(--text-faint);
+    pointer-events: none;
+}
+
+.login-input-box input {
+    width: 100%;
+    height: 44px;
+    padding: 0 12px 0 38px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-md);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.login-input-box input::placeholder {
+    color: var(--text-faint);
+}
+
+.login-input-box input:hover {
+    border-color: var(--text-faint);
+}
+
+.login-input-box input:focus {
+    outline: none;
+    border-color: var(--border-focus);
+    box-shadow: var(--ring);
+}
+
+.login-input-box:focus-within > .ui-icon {
+    color: var(--primary);
+}
+
+.login-input-box input[type="password"],
+.login-input-box input#loginPassword {
+    padding-right: 44px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 6px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.password-toggle:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.password-toggle .icon-hide {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-show {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-hide {
+    display: inline;
+}
+
+/* 입력 오류 표시 */
+.login-form.has-error .login-input-box input {
+    border-color: var(--danger);
+}
+
+/* ---------- 옵션 ---------- */
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: -4px;
+}
+
+.login-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    cursor: pointer;
+    user-select: none;
+}
+
+.login-check input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* ---------- 메시지 ---------- */
+.login-message {
+    display: none;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    line-height: 1.45;
+}
+
+.login-message.error {
+    display: block;
+    border-color: #f4cfcb;
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.login-message.success {
+    display: block;
+    border-color: #cfe9dc;
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+/* ---------- 버튼 ---------- */
+.login-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 44px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    background: var(--primary);
+    color: var(--text-inverse);
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.login-btn:hover {
+    border-color: var(--primary-hover);
+    background: var(--primary-hover);
+}
+
+.login-btn:active {
+    background: var(--primary-active);
+}
+
+.login-btn:disabled {
+    opacity: 0.75;
+    cursor: wait;
+}
+
+.login-spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border-color: rgba(255, 255, 255, 0.35);
+    border-top-color: #fff;
+}
+
+.login-btn.is-loading .login-spinner {
+    display: inline-block;
+}
+
+/* ---------- 하단 ---------- */
+.login-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: var(--sp-5) 0 0;
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+}
+
+.login-notice .ui-icon {
+    width: 14px;
+    height: 14px;
+    margin-top: 1px;
+}
+
+.login-footer {
+    margin: 0;
+    color: var(--text-faint);
+    font-size: var(--fs-xs);
+}
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 480px) {
+    .login-page {
+        justify-content: flex-start;
+        padding-top: var(--sp-10);
+    }
+
+    .login-card {
+        padding: var(--sp-6) var(--sp-5) var(--sp-5);
+    }
+
+    .login-logo-gayang {
+        height: 80px;
+    }
+
+    .login-logo-banghak {
+        height: 28px;
+    }
+}

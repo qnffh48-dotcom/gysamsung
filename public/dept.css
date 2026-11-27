@@ -1,0 +1,458 @@
+/*
+ * dept.css — 부서 페이지(방사선과·간호과·물리치료과·원무과) 공통 패턴
+ * ------------------------------------------------------------
+ * ui.css 의 토큰/컴포넌트 위에, 네 부서가 같이 쓰는 업무 화면 요소를 정의합니다.
+ *  - 문서 제목(마감일지 제목)
+ *  - 탭 페이지 표시/숨김
+ *  - 입력 행(라벨 + 입력)
+ *  - 마감일지 입력 표
+ *  - 근무표(OT) — 간호과와 원무과가 같은 마크업을 사용
+ */
+
+/* ---------- 문서 제목 ---------- */
+.dept-doc-title {
+    margin: var(--sp-2) 0 var(--sp-4) !important;
+    padding: 0 !important;
+    font-size: var(--fs-lg) !important;
+    font-weight: var(--fw-semibold) !important;
+    color: var(--text) !important;
+    text-align: left !important;
+    letter-spacing: -0.01em !important;
+}
+
+/* ---------- 툴바 안 날짜 이동 ---------- */
+.dept-page .ui-toolbar {
+    justify-content: flex-start;
+}
+
+/* ---------- 마감일지 입력 표 (부서 공통) ---------- */
+.dept-page .ui-table td:first-child {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-weight: var(--fw-medium);
+}
+
+.dept-page .ui-table input:not([type="checkbox"]):not([type="radio"]) {
+    height: 30px;
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-regular);
+    text-align: right;
+}
+
+.dept-page .ui-table input[readonly] {
+    border-color: transparent;
+    background: transparent;
+    font-weight: var(--fw-semibold);
+}
+
+/* ---------- 입력 행: 라벨 + 입력 ---------- */
+.input-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 44px;
+    padding: var(--sp-1) var(--sp-4);
+    margin: 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.input-row:last-child {
+    border-bottom: 0;
+}
+
+.input-row:hover {
+    background: var(--surface-hover);
+}
+
+.input-row label {
+    width: auto;
+    color: var(--text-2);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+}
+
+.input-row input {
+    width: 100%;
+    max-width: 280px;
+    height: var(--control-h-sm);
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: var(--fs-base);
+    text-align: right;
+}
+
+/* ---------- 준비 중 화면 ---------- */
+.dept-page .ui-empty {
+    min-height: 320px;
+}
+
+/* =========================================================
+   근무표 (OT) — 간호과 / 원무과 공통
+========================================================= */
+.work-schedule-page {
+    width: 100%;
+}
+
+.work-control-card,
+.work-view-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xs);
+}
+
+.work-control-card {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--sp-3);
+    flex-wrap: wrap;
+    padding: var(--sp-3) var(--sp-4);
+    margin-bottom: var(--sp-4);
+}
+
+.work-control-card label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-medium);
+    color: var(--text-muted);
+}
+
+.work-control-card input {
+    width: 150px;
+    height: var(--control-h);
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    font-size: var(--fs-base);
+}
+
+.work-control-card button {
+    height: var(--control-h);
+    padding: 0 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-2);
+    font-size: var(--fs-base);
+    font-weight: var(--fw-medium);
+}
+
+.work-control-card button:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.work-control-card .work-primary-btn,
+.work-primary-btn {
+    border-color: var(--primary) !important;
+    background: var(--primary) !important;
+    color: var(--text-inverse) !important;
+}
+
+.work-control-card .work-primary-btn:hover {
+    background: var(--primary-hover) !important;
+}
+
+.work-view-card {
+    padding: var(--sp-4);
+    overflow-x: auto;
+}
+
+.work-section-title {
+    margin-bottom: var(--sp-3);
+}
+
+.work-section-title h2 {
+    margin: 0 0 2px;
+    font-size: var(--fs-md);
+    font-weight: var(--fw-semibold);
+}
+
+.work-section-title p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--fs-sm);
+}
+
+.work-daily-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.work-daily-table th {
+    height: 36px;
+    padding: 0 var(--cell-px);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.work-daily-table td {
+    height: 44px;
+    padding: 0 var(--sp-2);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+}
+
+.work-daily-table tbody tr:hover td {
+    background: var(--surface-hover);
+}
+
+.work-daily-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.work-daily-table input[type="time"],
+.work-name-input {
+    height: var(--control-h-sm);
+    padding: 0 8px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-base);
+    text-align: center;
+}
+
+.work-name-input {
+    width: 110px;
+    font-weight: var(--fw-semibold);
+}
+
+.work-daily-table select {
+    width: 90px;
+    height: var(--control-h-sm);
+    padding: 0 6px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: var(--fs-base);
+    text-align: center;
+}
+
+.work-daily-table th:nth-child(5),
+.work-daily-table td:nth-child(5) {
+    width: 60px;
+}
+
+.work-daily-table td:nth-child(5) input[type="checkbox"] {
+    display: block;
+    margin: auto;
+}
+
+.work-ot-cell {
+    color: var(--danger);
+    font-weight: var(--fw-semibold);
+    font-variant-numeric: tabular-nums;
+}
+
+.work-early-cell {
+    color: var(--info);
+    font-weight: var(--fw-semibold);
+    font-variant-numeric: tabular-nums;
+}
+
+.work-time-group {
+    display: inline-flex;
+    align-items: center;
+    height: var(--control-h-sm);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow: hidden;
+}
+
+.work-time-group select {
+    width: 54px;
+    height: 100%;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent;
+    text-align: center;
+    font-size: var(--fs-base);
+}
+
+.work-time-group select:first-child {
+    border-right: 1px solid var(--border) !important;
+}
+
+.work-time-group:focus-within {
+    border-color: var(--border-focus);
+    box-shadow: var(--ring);
+}
+
+.app-main .work-time-group select:focus {
+    box-shadow: none;
+}
+
+/* 한달 보기 */
+.work-month-head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-5);
+    flex-wrap: wrap;
+}
+
+.work-month-total-box {
+    min-width: 320px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.work-month-total-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.work-month-total-box th,
+.work-month-total-box td {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: var(--fs-sm);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.work-month-total-box tr:last-child td {
+    border-bottom: 0;
+}
+
+.work-month-total-box th {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-weight: var(--fw-semibold);
+}
+
+.work-calendar-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(130px, 1fr));
+    margin-top: var(--sp-3);
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+
+.work-calendar-week div {
+    padding: 8px 0;
+    border-right: 1px solid var(--border);
+    color: var(--text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+    text-align: center;
+}
+
+.work-calendar-week div:first-child {
+    color: var(--sunday);
+}
+
+.work-calendar-week div:last-child {
+    border-right: 0;
+    color: var(--saturday);
+}
+
+.work-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(130px, 1fr));
+    align-items: stretch;
+    border-left: 1px solid var(--border);
+}
+
+.work-calendar-cell,
+.work-calendar-cell.empty {
+    min-height: 220px;
+    padding: var(--sp-2);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.work-calendar-cell.empty {
+    background: var(--surface-2);
+}
+
+.work-day-head {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-2);
+}
+
+.work-day-number {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: var(--surface-3);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-semibold);
+}
+
+.work-day-total {
+    font-size: var(--fs-2xs);
+    font-weight: var(--fw-medium);
+    color: var(--text-muted);
+}
+
+.work-employee-line {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 6px;
+    align-items: center;
+    margin-bottom: 3px;
+    padding: 3px 6px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    font-size: var(--fs-xs);
+    overflow: hidden;
+}
+
+.work-employee-line.normal {
+    color: var(--text-muted);
+}
+
+.work-employee-line.off {
+    background: var(--surface-3);
+    color: var(--text-faint);
+}
+
+.work-employee-line span:first-child {
+    white-space: nowrap;
+    font-weight: var(--fw-semibold);
+}
+
+.work-employee-line span:last-child {
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-size: var(--fs-2xs);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 720px) {
+    .input-row {
+        grid-template-columns: minmax(0, 1fr) 140px;
+        padding: var(--sp-1) var(--sp-3);
+    }
+}

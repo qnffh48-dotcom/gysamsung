@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>통계</title>
+
+    
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+    <link rel="stylesheet" href="ui.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="stats.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2"></script>
+</head>
+
+<body class="app">
+<div class="app-loading-bar" aria-hidden="true"></div>
+
+
+
+<main class="stats-main app-main">
+
+    <div class="stats-date-bar">
+    <button class="stats-date-btn" id="prevMonth">◀</button>
+
+    <div class="stats-date-box">
+        <select id="statsYear"></select>
+        <select id="statsMonth"></select>
+    </div>
+
+    <button class="stats-date-btn" id="nextMonth">▶</button>
+</div>
+
+    <div class="stats-header">
+        <div>
+            <h1>주사 통계 대시보드</h1>
+            <p>엑셀 업로드 후 자동으로 통계가 표시됩니다.</p>
+        </div>
+
+        <label class="excel-upload">
+            엑셀 업로드
+            <input type="file" id="excelFile" accept=".xlsx">
+        </label>
+    </div>
+
+    <section class="summary-grid" id="summaryGrid"></section>
+<section class="stats-panel" id="doctorInsightPanel">
+    <h2>자동 분석</h2>
+
+    <div class="doctor-insight-grid" id="doctorInsightGrid"></div>
+
+    <div class="doctor-comment-box" id="doctorCommentBox">
+        엑셀 업로드 후 의사별 자동 분석이 표시됩니다.
+    </div>
+</section>
+    <section class="stats-panel">
+        <h2>진료실별 핵심 지표</h2>
+
+        <div class="chart-wrap">
+            <canvas id="mainChart"></canvas>
+        </div>
+    </section>
+
+    <section class="stats-panel">
+        <h2>진료실별 전체 통계표</h2>
+
+        <div class="table-scroll">
+            <table id="mainStatsTable" class="main-stats-table"></table>
+        </div>
+    </section>
+
+    <section class="stats-panel" id="injectionPanel">
+        <h2>초진 주사 상세 통계</h2>
+        <div class="injection-grid" id="injectionGrid"></div>
+    </section>
+
+</main>
+
+<script type="module" src="stats.js?v=4"></script>
+<script type="module" src="role-check.js"></script>
+
+</body>
+</html>
+

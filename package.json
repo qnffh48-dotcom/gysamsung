@@ -1,0 +1,29 @@
+{
+  "name": "gysamsung-hospital-system",
+  "private": true,
+  "type": "module",
+  "description": "병원 내부 업무관리 시스템 (가양/방학 삼성정형외과) - 정적 사이트(public/) + 운영 도구",
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-gysamsung \"node tests/rules.test.mjs\"",
+    "test:migration": "firebase emulators:exec --only firestore --project demo-gysamsung \"node tests/migration.test.mjs\"",
+    "test": "npm run check && npm run test:rules && npm run test:migration && npm run test:access && npm run test:e2e",
+    "serve": "npx --yes http-server dist -p 5500 -c-1",
+    "access": "node scripts/provision-access.mjs",
+    "migrate": "node scripts/migrate-legacy.mjs",
+    "test:access": "firebase emulators:exec --only firestore,auth --project demo-gysamsung \"node tests/access.test.mjs\"",
+    "test:e2e": "npm run build && firebase emulators:exec --only firestore,auth --project demo-gysamsung \"node tests/e2e.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
+    "acorn": "^8.14.0",
+    "firebase": "10.12.0",
+    "firebase-admin": "^12.7.0",
+    "firebase-tools": "^13.35.1",
+    "playwright-core": "^1.49.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
